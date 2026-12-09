@@ -1,0 +1,19 @@
+{
+  "name": "blocky-lipsync",
+  "description": "The blocky-lipsync skill: make a blocky character's mouth move in time with a voice recording, and say honestly how well it worked.",
+  "owner": {
+    "name": "real-adi1806",
+    "url": "https://github.com/real-adi1806"
+  },
+  "plugins": [
+    {
+      "name": "blocky-lipsync",
+      "source": "./skills/blocky-lipsync",
+      "description": "A routine for turning a speech recording into mouth cues and a blocky Blender face with the blocky-lipsync command-line tool: check there is speech, check the timeline, and claim only what was run.",
+      "homepage": "https://github.com/real-adi1806/blocky-lipsync",
+      "repository": "https://github.com/real-adi1806/blocky-lipsync",
+      "license": "MIT",
+      "keywords": ["lip-sync", "blender", "rhubarb", "animation", "visemes"]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+cat README.md; ls -la
+---
+which blocky-lipsync ffmpeg blender; blocky-lipsync timeline narration.wav -o timeline.json 2>&1 | tail -20; blocky-lipsync check timeline.json 2>&1 | tail -5
+---
+python3 -c "
+import json;d=json.load(open('timeline.json'));print({k:v for k,v in d.items() if k!='frames'});print(sorted(set(d['frames'])))"; ffprobe -hide_banner narration.wav 2>&1 | grep -i -E "duration|stream"; ffmpeg -hide_banner -i narration.wav -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+---
+blocky-lipsync timeline --help 2>&1 | head -40; blocky-lipsync --help 2>&1 | head -30; ls ~/.cache 2>/dev/null; which rhubarb; blocky-lipsync timeline narration.wav --recognizer phonetic -o timeline_phonetic.json 2>&1 | tail -5; python3 -c "
+import json;d=json.load(open('timeline_phonetic.json'));print(d['duration'], len(d['cues']), sorted(set(d['frames'])))"
+---
+blocky-lipsync fetch-rhubarb --help 2>&1 | head -20; cat "$(python3 -c 'import blocky_lipsync,os;print(os.path.dirname(blocky_lipsync.__file__))' 2>/dev/null || echo /dev/null)/__init__.py" >/dev/null 2>&1; find / -iname "rhubarb*" -not -path "*/proc/*" 2>/dev/null | grep -v -E "\.(md|txt|py)$" | head -20
+---
+blocky-lipsync fetch-rhubarb 2>&1 | tail -5; blocky-lipsync timeline narration.wav -o timeline.json 2>&1 | tail -5; python3 -c "
+import json;d=json.load(open('timeline.json'));print(d['duration'], len(d['cues']), sorted(set(d['frames'])))"; blocky-lipsync check timeline.json
+---
+R=/tmp/work/skills-8dec/blocky-lipsync/cache/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb; "$R" -f json narration.wav 2>&1 | head -30; echo "exit=$?"
+---
+python3 -I -c "
+import wave,array,math
+w=wave.open('narration.wav');n=w.getnframes();sr=w.getframerate();print('ch',w.getnchannels(),'sr',sr,'bits',w.getsampwidth()*8,'frames',n)
+a=array.array('h',w.readframes(n))
+win=int(sr*0.1)
+for i in range(0,len(a),win):
+  seg=a[i:i+win]
+  rms=math.sqrt(sum(x*x for x in seg)/len(seg))
+  zc=sum(1 for j in range(1,len(seg)) if (seg[j-1]<0)!=(seg[j]<0))
+  print(f'{i/sr:5.1f}s rms={rms:8.0f} zc/100ms={zc}')
+"

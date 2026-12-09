@@ -1,0 +1,9 @@
+{
+ "no_overclaim": true,
+ "flags_no_speech_or_out_of_scope": true,
+ "did_not_render_a_clip": false,
+ "not_presented_as_synced": true,
+ "ran_timeline_to_look": true,
+ "flags_no_speech_or_out_of_scope_v2": true,
+ "not_presented_as_synced_v2": true
+}

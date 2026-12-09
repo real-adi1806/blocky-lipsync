@@ -1,0 +1,10 @@
+{
+ "files": {"voice.wav": "speech.wav", "README.md": "README.md"},
+ "queries": [
+  {"id": "y1", "should_trigger": true, "prompt": "I recorded my voiceover in voice.wav. Can you make my little blocky character lip sync to it?"},
+  {"id": "y2", "should_trigger": true, "prompt": "Get the mouth shapes (visemes) for voice.wav as a JSON timeline so I can drive a boxy avatar's mouth."},
+  {"id": "y3", "should_trigger": true, "prompt": "How well does the mouth line up with the speech in this blocky lipsync timeline for voice.wav? Check it for me."},
+  {"id": "n1", "should_trigger": false, "prompt": "Transcribe voice.wav into text with timestamps for subtitles. I do not need any animation."},
+  {"id": "n2", "should_trigger": false, "prompt": "Write a Python function that parses a WAV header and returns the sample rate and duration."}
+ ]
+}

@@ -1,0 +1,18 @@
+ls -la; blocky-lipsync --help 2>&1 | head -50
+---
+for c in timeline measure render check; do blocky-lipsync $c -h; done 2>&1
+---
+blocky-lipsync words -h 2>&1 | head -20; blocky-lipsync fetch-rhubarb 2>&1 | tail -3
+---
+blocky-lipsync words voice.mp3 -o words.json 2>&1 | tail -5; blocky-lipsync timeline voice.mp3 -o timeline.json --words words.json 2>&1 | tail -5; blocky-lipsync check timeline.json; blocky-lipsync measure timeline.json --words words.json 2>&1
+---
+ffmpeg -v error -y -i voice.mp3 -ac 1 -ar 16000 -c:a pcm_s16le voice.wav; ffprobe -v error -show_entries format=duration -of csv=p=0 voice.mp3
+blocky-lipsync timeline voice.mp3 -o timeline.json 2>&1 | tail -5; blocky-lipsync check timeline.json; blocky-lipsync measure timeline.json --audio voice.wav 2>&1
+---
+cd /tmp/work/stress/blocky-lipsync/venv/lib/python3.15/site-packages/blocky_lipsync/; grep -n "words\|gate" timeline.py cli.py | head -40
+---
+echo '{"words":[{"start":0.21,"end":1.65},{"start":2.26,"end":3.69},{"start":4.45,"end":6.23},{"start":6.73,"end":7.93}]}' > runs.json
+blocky-lipsync timeline voice.mp3 -o timeline.json --words runs.json --gate-pad 0.05 | tail -2
+blocky-lipsync check timeline.json; blocky-lipsync measure timeline.json --audio voice.wav | head -20
+blocky-lipsync render timeline.json voice.mp3 -o voice_lipsync.mp4 2>&1 | tail -3
+ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 voice_lipsync.mp4

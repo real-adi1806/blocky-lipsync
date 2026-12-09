@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blocky-lipsync"
+version = "0.1.0"
+description = "Speech audio to a mouth-shape timeline (via Rhubarb Lip Sync), and a blocky Blender face that says it"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "real-adi1806"}]
+keywords = ["lip-sync", "rhubarb", "blender", "visemes", "animation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+license = "MIT AND GPL-3.0-or-later"
+license-files = ["LICENSE", "LICENSES/*"]
+dependencies = []
+
+[project.optional-dependencies]
+words = ["mlx-whisper"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/real-adi1806/blocky-lipsync"
+Repository = "https://github.com/real-adi1806/blocky-lipsync"
+Issues = "https://github.com/real-adi1806/blocky-lipsync/issues"
+
+[project.scripts]
+blocky-lipsync = "blocky_lipsync.cli:main"
+
+[tool.setuptools]
+packages = ["blocky_lipsync"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs say, rhubarb, whisper or Blender"]

@@ -1,0 +1,13 @@
+{
+ "task": "s4-lead-silence",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 20.5,
+ "returncode": 0,
+ "cost_usd": 0.0704994,
+ "skill_calls": [],
+ "n_commands": 6,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s4-lead-silence-claude-sonnet-5-5-without",
+ "error": ""
+}

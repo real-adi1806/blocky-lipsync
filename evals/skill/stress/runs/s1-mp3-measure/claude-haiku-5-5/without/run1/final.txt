@@ -1,0 +1,7 @@
+The mp4 is done: the mouth is open for **98.3% of the speech** (172 of 175 frames), and the audio is in the file.
+
+- **Output:** `blocky_voice.mp4` (8.3 s, H.264 video with AAC audio). I also left `blocky_voice.gif`, `blocky_voice.blend`, and `timeline.json` in this folder.
+- **Speech detection:** I did not have word timings, because `mlx-whisper` is not installed. Speech was found from loudness, which the tool says is reliable only on clean audio. Speech covers 5.85 s of the 8.3 s clip, in four runs.
+- **Open-mouth definition:** the tool counts every shape except rest and closed lips as open. That includes shape B (slightly open, teeth together), which is 92 of the 175 speech frames. Leaving B out, the mouth is open for **45.7%** of speech.
+- **Silence:** the mouth is open for 28.4% of the silent frames (21 of 74). With a 0.1 s guard around each word, that drops to 22%.
+- **Rhubarb:** the copy the tool fetched into this folder crashes on this machine. I used the working copy at `~/tools/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb` instead.

@@ -1,0 +1,23 @@
+ls -la && cat README.md && which blocky-lipsync
+---
+blocky-lipsync --help; blocky-lipsync render --help; blocky-lipsync timeline --help; which ffmpeg blender rhubarb; echo "BLENDER=$BLENDER"; ffprobe -v error -show_entries format=duration -of csv=p=0 speech.wav
+---
+blocky-lipsync fetch-rhubarb 2>&1 | tail -20
+---
+R=/tmp/work/skills-8dec/blocky-lipsync/cache/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb && blocky-lipsync timeline speech.wav --rhubarb $R -o timeline.json && blocky-lipsync check timeline.json && blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -20; ls -la
+---
+ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,nb_read_frames,r_frame_rate -of csv=p=0 clip.gif; blocky-lipsync measure timeline.json --audio speech.wav 2>&1 | tail -15
+---
+blocky-lipsync measure timeline.json --audio speech.wav 2>&1 | head -30; ffmpeg -v error -y -i clip.gif -vf "select=eq(n\,60)" -frames:v 1 preview_frame.png && ls preview_frame.png
+---
+ffmpeg -v error -y -i clip.gif -vf "select=eq(n\,30)" -frames:v 1 preview_open.png && echo ok
+---
+python3 -c "
+import json;t=json.load(open('timeline.json'));f=t['frames'];print(''.join(f));print(t.get('gate'), t['duration'])
+print([f[i] for i in (60,61,62,63,64,65,66,67,68,69,70)])"
+---
+N=$(python3 -c "
+import json;f=json.load(open('timeline.json'))['frames']
+print([i for i in range(0,len(f),2) if f[i] in 'BCDEF'][40//1 - 0 if False else 20])") && echo $N && ffmpeg -v error -y -i clip.gif -vf "select=eq(n\,$(python3 -c "print($N//2)"))" -frames:v 1 preview_talk.png && echo ok
+---
+rm -f preview_frame.png preview_open.png preview_talk.png && ls

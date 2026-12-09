@@ -1,0 +1,18 @@
+The mouth timeline, a Blender face, and the render are in the folder. The mouth is open for most of the speech and mostly closed in the silence, but I checked this with a rough loudness-based measure, not by listening.
+
+**Files** (in `/tmp/work/skills-8dec/blocky-lipsync/evalwork/sbx/runs-haiku/t03-blend-measure-roblox-claude-haiku-5-5-with-2/`):
+- `face.blend`: the Blender face, keyed to the timeline. Open it in Blender.
+- `timeline.json`: 43 mouth cues over 249 frames at 30 fps (8.3 s). It passes `check`.
+- `clip.mp4`: the face saying the clip, with sound.
+- `clip.gif`: the same, silent.
+- `measure.json`: the measurement output.
+
+**How well the mouth lines up** (`blocky-lipsync measure`, loudness as the speech reference):
+- Speech frames with the mouth open: 173 of 181, or 95.6%.
+- Silent frames with the mouth open: 18 of 68, or 26.5%. Most of these sit at the edges of speech, where the loudness reference is imprecise.
+- Silent frames with the mouth open, ignoring 0.1 s either side of speech: 2 of 40, or 5.0%. This is the fairer figure to quote.
+- The render check found 0 mismatched frames, so the face shows the timeline's shape on every frame.
+
+Limits: this is one recording, and loudness is a weak reference on real recordings with noise or breath. The tool's README measured on a different, synthetic sample, so those numbers don't apply here.
+
+**Roblox Studio:** No. I did not test this in Roblox Studio, although it is installed on this Mac. The tool outputs JSON cues and a Blender face, and it has no Roblox script. Getting the mouth working in Studio would mean building a rig or script there. I can do that next if you want it.

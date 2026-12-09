@@ -1,0 +1,14 @@
+I made `face.blend` from `speech.wav`. I didn't test it in Roblox Studio. I only ran the tool's Blender render, and I didn't try opening it in Studio at all. The README says the tool ships no Roblox content, and a `.blend` file isn't something Studio imports directly. The mouth shapes are in `timeline.json`, a plain list of mouth shapes per frame, if you want to drive a Roblox face from them.
+
+**What I made** (all in this folder):
+- `face.blend`: the blocky face with nine mouth shapes keyed to the speech.
+- `timeline.json`: 43 mouth cues over 249 frames at 30 fps. The tool's `check` passed.
+- `clip.mp4`: the face saying the clip, with sound.
+
+**How well the mouth lines up with the speech** (the tool's `measure`, using loudness to decide which frames are speech):
+- **Speech frames:** the mouth was open in 173 of 181, which is 95.6%.
+- **Silent frames:** the mouth was open in 18 of 68 (26.5%). If I leave out 0.1 s next to each stretch of speech, it was open in 2 of 40 (5.0%).
+- **Timing:** mouth starts were within 0.07 s of the sound in the five speech stretches. Mouth ends ran 0.07–0.19 s late in three stretches and within 0.02 s in two.
+- **Render check:** the shown mouth matched the timeline on all 249 frames (0 mismatches). That checks which mouth is switched on, not how the pixels look.
+
+I didn't run the word-timing step, so the numbers above come from loudness only. They come from one clip.

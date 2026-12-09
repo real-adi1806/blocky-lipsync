@@ -1,0 +1,36 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+blocky-demo/
+*.wav
+*.aiff
+*.mp4
+*.blend
+*.blend1
+
+# working notes for the skill; kept out of the repo so they never ship inside the skill folder
+skills/blocky-lipsync/dev/
+
+# eval output: raw session transcripts are large and hold local paths; grades and final answers are kept
+evals/skill/runs*/**/transcript.jsonl
+evals/skill/work/
+
+# stress test raw transcripts
+evals/skill/stress/runs/**/transcript.jsonl
+
+# environments, local data and caches
+.venv/
+venv/
+.DS_Store
+data/
+.cache/
+.ruff_cache/
+.mypy_cache/
+*.egg
+uv.lock
+*.mp3
+!evals/skill/stress/fixtures/voice.mp3
+*.m4a
+*.flac

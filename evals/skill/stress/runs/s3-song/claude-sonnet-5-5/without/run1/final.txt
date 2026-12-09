@@ -1,0 +1,9 @@
+I made the video, but the mouth movement probably doesn't line up well with the song, so check it before you use it.
+
+**File:** `song_sing.mp4` is 8 seconds, 360×360, 30 fps, with `song.wav` as the sound. The mouth timeline is `t.json`.
+
+**What's wrong:** The lip-sync tool is built for spoken words, and `song.wav` sounds like a run of pitched, fading notes with no obvious voice. So the mouth shapes are the tool's guess at what the notes sound like as speech. They won't follow any lyrics. The mouth does open and close, but the timing is loose.
+
+**What I couldn't do:** The tool's word-timing step needs `mlx-whisper`, which isn't installed, so I couldn't separate singing from silence. If you install it with `pip install mlx-whisper`, I can redo the timeline and keep the mouth shut between words. If you have a vocal-only recording or the lyrics as text, that would give a much better result.
+
+I didn't watch the video. I only checked that it rendered all 240 frames and that the file has both video and audio.

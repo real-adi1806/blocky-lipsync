@@ -1,0 +1,7 @@
+pwd && ls -la && blocky-lipsync --help 2>&1 | head -40; which ffmpeg blender; ffprobe -v error -show_entries format=duration -of csv=p=0 voice.mp3
+---
+ffmpeg -v error -y -i voice.mp3 -ac 1 -ar 22050 -sample_fmt s16 speech.wav && blocky-lipsync timeline speech.wav -o timeline.json 2>&1 | tail -20; blocky-lipsync check timeline.json 2>&1 | tail -20
+---
+blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -20; ls -la; ffprobe -v error -show_entries stream=codec_type,codec_name,duration -of csv=p=0 clip.mp4
+---
+blocky-lipsync measure timeline.json --audio speech.wav 2>&1; echo ---; cat /tmp/work/stress/blocky-lipsync/sbx/s1-mp3-measure-claude-haiku-5-5-with/.claude/skills/blocky-lipsync/references/reading-the-output.md | head -80

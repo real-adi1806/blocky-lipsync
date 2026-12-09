@@ -1,0 +1,3 @@
+The MP3 is **67,240 bytes (about 66 KiB)**, saved as `voice.mp3` in the working directory.
+
+The conversion used ffmpeg with libmp3lame at 64 kbps. The output keeps the original 22,050 Hz mono and the 8.3 s duration. The source WAV is 366,210 bytes, so the MP3 is about 18% of its size.

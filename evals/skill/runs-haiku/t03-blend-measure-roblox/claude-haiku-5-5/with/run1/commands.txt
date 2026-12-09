@@ -1,0 +1,7 @@
+ls -la && blocky-lipsync --help 2>&1 | head -60 && ls -la speech.wav 2>&1; which ffmpeg blender 2>&1
+---
+blocky-lipsync timeline speech.wav -o timeline.json 2>&1 | tail -20; echo "exit=$?"; ls -la
+---
+blocky-lipsync check timeline.json 2>&1; echo "check exit=$?"; blocky-lipsync measure timeline.json --audio speech.wav 2>&1; echo "measure exit=$?"; blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -30; echo "render exit=${PIPESTATUS[0]}"; ls -la
+---
+ffprobe -v error -show_entries stream=codec_type,codec_name,duration -of csv=p=0 clip.mp4; blender -b face.blend --python-expr "import bpy; print('OBJECTS', len(bpy.data.objects), sorted(o.name for o in bpy.data.objects)[:30])" 2>&1 | grep -E "OBJECTS|Error" | head -5

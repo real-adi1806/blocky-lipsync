@@ -1,0 +1,8 @@
+Your blocky face now moves its mouth to `speech.wav`. The GIF is `clip.gif` in this folder.
+
+- **GIF:** `clip.gif`, 240×240, 15 fps, 8.3 s. It has no sound.
+- **Other outputs:** `clip.mp4` (with the audio), `timeline.json` (the mouth-shape timeline), and `face.blend` (the keyed scene).
+- **Checks:** the timeline passed `check`, and the render showed the right mouth shape on all 249 frames. I opened two GIF frames: one with a closed mouth and one with it open.
+- **Sync:** by loudness, the mouth was open in about 96% of speech frames and about 26% of silent frames. Cutting 0.1 s from each speech edge, only about 5% of silent frames were open.
+- **Transcript:** I didn't pass a transcript, since you didn't give me the poem's text. If you send it, the mouth shapes may line up better.
+- **Rhubarb:** I downloaded it with `fetch-rhubarb`, so it's in the tool's cache outside this folder, not here.

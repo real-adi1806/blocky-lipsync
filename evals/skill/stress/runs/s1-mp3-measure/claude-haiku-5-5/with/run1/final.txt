@@ -1,0 +1,14 @@
+The mouth moves in time with the voice, and the mp4 has the sound in it. The mouth is open for **95.4% of the speech**: 167 of 175 loud frames (at 30 fps, 8.3 s clip). "Open" here means any mouth shape except the rest shape X and the lips-pressed shape A.
+
+Files are in this folder:
+- `clip.mp4`: the render with sound (8.3 s, H.264 video and AAC audio)
+- `clip.gif`: silent version
+- `face.blend`: the Blender scene
+- `timeline.json`: the mouth-shape timeline (43 cues, 249 frames). `check` returns `ok`.
+- `speech.wav`: the 22050 Hz mono WAV I converted from `voice.mp3`
+
+The render reported 0 mismatched frames, so the visible mouth matches the timeline. I did not open the video to look at it.
+
+Caveats on the 95.4%:
+- "Speech" is detected by loudness (10 ms windows above -45 dBFS), not by listening, and this is one recording.
+- Closed-mouth frames during quiet parts are open 20.4% of the time (10 of 49 frames, with edges left out) or 32.4% (24 of 74 frames, no edges left out). Those are the silence numbers from the same run.

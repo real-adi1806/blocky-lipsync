@@ -1,0 +1,13 @@
+{
+ "task": "s3-song",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 30.8,
+ "returncode": 0,
+ "cost_usd": 0.00425085,
+ "skill_calls": [],
+ "n_commands": 5,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s3-song-claude-haiku-5-5-without",
+ "error": ""
+}

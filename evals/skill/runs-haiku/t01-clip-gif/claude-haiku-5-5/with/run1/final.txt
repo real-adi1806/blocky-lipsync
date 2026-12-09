@@ -1,0 +1,9 @@
+The mouth is synced to speech.wav, and the GIF is ready: `clip.gif` in this folder.
+
+- **Timeline:** `timeline.json` has 43 mouth cues over 249 frames at 30 fps (8.3 s). `check` passed.
+- **Render:** `render` reported 0 mismatched frames, so the visible mouth matches the timeline on every frame.
+- **Other files:** `clip.mp4` has the audio, and `face.blend` is the Blender scene.
+
+I only opened the first frame of the GIF, which shows the resting mouth. I didn't watch the rest of the animation, so please check it plays as you expect. I also didn't run `measure`, so I have no accuracy score for this recording. The README's numbers come from a different synthetic sample.
+
+I ran the tool without a transcript, since I don't have the exact words.

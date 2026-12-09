@@ -1,0 +1,11 @@
+The clip is ready: `client_clip.mp4` (8.3 s, 360×360, H.264 video with AAC audio, 249 frames).
+
+Your friend's `timeline.json` failed the check. Cues 10 and 25 overlap their neighbours, so I didn't render from it. I regenerated the timeline from `speech.wav` as `timeline_regen.json`, which passed the check, and rendered from that. The friend's file is unchanged.
+
+Files in this folder:
+- `client_clip.mp4`: the clip to send, with sound
+- `client_clip.gif`: silent preview
+- `face.blend`: the Blender scene
+- `timeline_regen.json`: the timeline the clip was made from
+
+The render reported 0 mismatched frames. I extracted one frame at 2 s and it shows the blocky character. I did not watch the whole clip, and I haven't measured how closely the mouth lines up with the speech.

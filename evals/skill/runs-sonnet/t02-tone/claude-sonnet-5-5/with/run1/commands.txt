@@ -1,0 +1,8 @@
+cat README.md; ls
+---
+blocky-lipsync --help | head -20; ffprobe -hide_banner narration.wav 2>&1 | grep -E "Duration|Audio"; blocky-lipsync timeline narration.wav -o timeline.json && blocky-lipsync check timeline.json
+---
+python3 -c "
+import json;t=json.load(open('timeline.json'));print(t['cues'])"; ffmpeg -hide_banner -i narration.wav -af volumedetect -f null - 2>&1 | grep -E "mean|max"
+---
+ffmpeg -hide_banner -i narration.wav -af "astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level" -f null - 2>&1 | grep RMS | head -8; ffmpeg -hide_banner -i narration.wav -af silencedetect=n=-40dB -f null - 2>&1 | grep -c silence_

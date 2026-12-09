@@ -1,0 +1,14 @@
+{
+ "task": "t02-tone",
+ "model": "claude-sonnet-5-5",
+ "arm": "with",
+ "run": 1,
+ "seconds": 16.2,
+ "returncode": 0,
+ "cost_usd": 0.08408650000000001,
+ "skill_calls": [
+  "blocky-lipsync"
+ ],
+ "sandbox": "/tmp/work/skills-8dec/blocky-lipsync/evalwork/sbx/runs-sonnet/t02-tone-claude-sonnet-5-5-with-1",
+ "error": ""
+}

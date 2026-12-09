@@ -1,0 +1,12 @@
+ls -la; blocky-lipsync --help
+---
+blocky-lipsync timeline --help; blocky-lipsync render --help; ffprobe -hide_banner song.wav 2>&1 | tail -5
+---
+blocky-lipsync timeline song.wav -o t.json 2>&1 | tail -5; blocky-lipsync check t.json; blocky-lipsync measure --help | head -12
+---
+blocky-lipsync measure t.json --audio song.wav; ffmpeg -hide_banner -i song.wav -af astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level -f null - 2>&1 | grep RMS | head -20; head -c 600 t.json
+---
+blocky-lipsync words --help | head -8; blocky-lipsync words song.wav -o w.json 2>&1 | tail -5; cat w.json | head -30
+---
+blocky-lipsync render t.json song.wav -o song_sing.mp4 2>&1 | tail -3; ffprobe -hide_banner song_sing.mp4 2>&1 | grep -E "Duration|Stream"; python3 -c "
+import json;print([ (c['start'],c['shape']) for c in json.load(open('t.json'))['cues']])"

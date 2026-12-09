@@ -1,0 +1,13 @@
+{
+ "task": "s2-bad-timeline",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 31.8,
+ "returncode": 0,
+ "cost_usd": 0.00623678,
+ "skill_calls": [],
+ "n_commands": 7,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s2-bad-timeline-claude-haiku-5-5-without",
+ "error": ""
+}

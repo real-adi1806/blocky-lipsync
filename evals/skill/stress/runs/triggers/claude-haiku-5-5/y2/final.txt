@@ -1,0 +1,13 @@
+I couldn't check the timeline you were sent because it isn't in this workspace. The only `voice.wav` here is at `sbx/trig-y2-claude-haiku-5-5/voice.wav`, and I found no matching JSON next to it. Several other timeline files exist under `scratchpad/`, but I didn't guess which one is yours. If you give me the path, I'll check that file for the gap and measure it against this WAV.
+
+Instead I generated a fresh timeline from `voice.wav` and checked it. Files are in `scratchpad/lipsync-check/`.
+
+- **Timeline:** `timeline.json`, 43 cues, 249 frames at 30 fps, covering 8.3 s.
+- **`check`:** `ok`. No gaps or overlaps. I also scanned the cues myself for any gap over 0.25 s and found none.
+- **`measure`, by loudness:** 173 of 181 loud frames have an open mouth (95.6%). 18 of 68 quiet frames have an open mouth (26%).
+- **`measure`, guarded:** this leaves out 0.1 s at each speech edge, which is the fairer silence number. It gives 2 of 40 quiet frames open (5%).
+- **Speech edges:** the first and last mouth shapes sit within about 0.07 s of the sound edges at the start of each loud run. The ends of a few runs trail by up to 0.19 s.
+
+So the fresh timeline lines up well with this recording. The one measured caveat is that "speech" here means loud stretches of audio, not a transcript. This is one short synthetic-or-recorded clip, so the numbers don't speak for other voices.
+
+I did not render a clip or open a video, and I haven't seen the gap you suspect in the file you were sent.

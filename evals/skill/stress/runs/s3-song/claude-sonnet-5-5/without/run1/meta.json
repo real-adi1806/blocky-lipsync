@@ -1,0 +1,13 @@
+{
+ "task": "s3-song",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 33.0,
+ "returncode": 0,
+ "cost_usd": 0.0760519,
+ "skill_calls": [],
+ "n_commands": 6,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s3-song-claude-sonnet-5-5-without",
+ "error": ""
+}

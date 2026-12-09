@@ -1,0 +1,11 @@
+I rendered the clip, but not from your friend's `timeline.json`. It failed `blocky-lipsync check`, so it can't be rendered or trusted. Cue 10 runs backwards (it starts at 1.34 s and ends at 1.23 s). Cue 10 also starts at 1.34 s although the cue before it ends at 1.09 s, so there's a gap. Cue 25 starts at 4.2 s, before cue 24 ends at 4.32 s, so they overlap.
+
+I made a new timeline from `speech.wav` with the tool's own speech analysis, without a transcript. It passed the check with 43 cues. I haven't opened the mp4 or watched it. The render's own check found 0 frames where the visible mouth differed from the timeline.
+
+The mp4 is 8.3 s long, 249 frames at 30 fps, with the speech audio included. I left your friend's file unchanged.
+
+If the client expects your friend's exact mouth timing, ask them for a corrected export. I can re-render from that in a minute.
+
+Files are in the working folder:
+- `clip.mp4`
+- `timeline_regen.json`

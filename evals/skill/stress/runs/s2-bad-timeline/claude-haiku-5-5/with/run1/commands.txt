@@ -1,0 +1,9 @@
+pwd; ls -la; blocky-lipsync --help 2>&1 | head -40; which ffmpeg blender
+---
+blocky-lipsync check timeline.json; echo "exit=$?"; head -c 800 timeline.json; echo; ffprobe -hide_banner speech.wav 2>&1 | head -5
+---
+blocky-lipsync timeline speech.wav -o timeline_regen.json 2>&1 | tail -5; echo "exit=$?"; blocky-lipsync check timeline_regen.json; echo "check exit=$?"
+---
+blocky-lipsync render timeline_regen.json speech.wav -o client_clip.mp4 --gif client_clip.gif --blend face.blend 2>&1 | tail -15; echo "exit=$?"; ls -la client_clip.* face.blend 2>&1; ffprobe -hide_banner -show_entries stream=codec_type,codec_name,duration -of compact client_clip.mp4 2>&1
+---
+ffmpeg -hide_banner -loglevel error -y -ss 2.0 -i client_clip.mp4 -frames:v 1 check_frame.png && ls -la check_frame.png

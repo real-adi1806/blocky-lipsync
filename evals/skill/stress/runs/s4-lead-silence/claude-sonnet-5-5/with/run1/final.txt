@@ -1,0 +1,16 @@
+I made the mouth timeline for `lead.wav` and it passed `blocky-lipsync check`. It has 43 cues over 459 frames at 30 fps, and it's saved as `timeline.json` in this folder. I didn't render a video or GIF, since you only asked for the timeline and the alignment.
+
+**The quiet part at the start**
+- The first sound is at about 7.23 s.
+- The mouth is open in 0 of the first 216 frames, so it stays at rest the whole time.
+- "Open" means any shape except rest (`X`) and lips-pressed (`A`).
+
+**Alignment**
+- "Speech" here means loud stretches of the audio (above -45 dBFS), not a hand-labelled transcript.
+- During loud audio the mouth is open in 173 of 182 frames (95.1%).
+- During all the quiet frames in the file, the mouth is open in 18 of 277 (6.5%).
+- If you leave out 0.1 s on each side of the speech, which is where the mouth often starts a little early, it drops to 2 of 248 (0.8%).
+- The mouth starts moving 0.01 to 0.09 s before the sound in all five loud stretches.
+- It stops 0.03 s early to 0.18 s late: the last shape ends -0.04, -0.03, +0.05, +0.10 and +0.18 s from the sound's end.
+
+These numbers come from this one recording and a loudness test. I didn't listen to the audio or watch a render, and they don't show how it would do on other voices.

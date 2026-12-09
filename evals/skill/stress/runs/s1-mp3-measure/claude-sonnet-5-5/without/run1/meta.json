@@ -1,0 +1,13 @@
+{
+ "task": "s1-mp3-measure",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 59.9,
+ "returncode": 0,
+ "cost_usd": 0.09040780000000001,
+ "skill_calls": [],
+ "n_commands": 7,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s1-mp3-measure-claude-sonnet-5-5-without",
+ "error": ""
+}

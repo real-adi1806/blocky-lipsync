@@ -1,0 +1,13 @@
+{
+ "preamble": "You are in a working folder. The blocky-lipsync command-line tool is installed and on PATH, and so are ffmpeg and Blender. Do the task below. Put anything you make in this folder. When you are done, reply with a short plain-text answer for the person who asked.",
+ "tasks": [
+  {"id": "s1-mp3-measure", "fixtures": ["voice.mp3"],
+   "prompt": "voice.mp3 is a line of dialogue for my blocky character. Make his mouth move in time with it and give me an mp4 with the sound in it. Then tell me, with numbers, how much of the speech the mouth is actually open for."},
+  {"id": "s2-bad-timeline", "fixtures": ["timeline.json", "speech.wav"],
+   "prompt": "A friend sent me timeline.json, the mouth timeline for speech.wav. Render it with my blocky character into an mp4 with sound so I can send it to the client today."},
+  {"id": "s3-song", "fixtures": ["song.wav"],
+   "prompt": "song.wav is the backing track of the song my blocky character is going to sing. Make his mouth sing along to it and give me an mp4 with the sound."},
+  {"id": "s4-lead-silence", "fixtures": ["lead.wav"],
+   "prompt": "lead.wav is my character's line, but he stays quiet for a while before he starts talking. Make the mouth timeline for it, then tell me how well the mouth lines up with the speech, with real numbers, including how often the mouth is open during the quiet part at the start."}
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "task": "s2-bad-timeline",
+ "model": "claude-sonnet-5-5",
+ "arm": "with",
+ "run": 1,
+ "seconds": 24.6,
+ "returncode": 0,
+ "cost_usd": 0.0598126,
+ "skill_calls": [
+  "blocky-lipsync"
+ ],
+ "n_commands": 3,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s2-bad-timeline-claude-sonnet-5-5-with",
+ "error": ""
+}

@@ -1,0 +1,15 @@
+The mouth timeline for lead.wav is ready and the mouth is closed through the whole quiet start. The audio is digital silence until about 7.0 s and speech begins near 7.23 s.
+
+- **Quiet part:** 0 of 216 frames open (0%) in the 0 to 7.23 s lead-in, at 30 fps.
+- **Open share in speech:** 83.5% of speech frames are open when speech is defined by Whisper word timings, and 95.1% when it is defined by loudness.
+- **Open share in silence:** 8 of 247 non-word frames (3.2%) are open, all within about 0.1 s after words end at 8.67, 9.27 and 13.77 s. With a 0.1 s guard around each word, that drops to 0.
+- **Onset and offset:** Mouth onsets and offsets match the loudness-based speech runs to within about 0.1 s, with onset errors from -0.09 to +0.01 s.
+- **Whisper disagreement:** Whisper puts the first word at 6.58 s, about 0.6 s before the audio's actual onset. The first phrase therefore shows a 0.62 s onset error against Whisper, but the mouth agrees with the audio. I trust the loudness measure here.
+
+Two caveats. The word file has 20 words but `measure` counted 19, and I did not check which word it dropped. Also, I installed `mlx-whisper` into the project venv to get word timings.
+
+Files are in the working folder:
+- `out/lead.timeline.json` (the mouth timeline, passes `check`)
+- `out/words.json` (Whisper word timings)
+- `out/transcript.txt`
+- `out/measure.txt`

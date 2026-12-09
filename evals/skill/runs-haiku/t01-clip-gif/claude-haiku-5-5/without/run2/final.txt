@@ -1,0 +1,5 @@
+I made the GIF: `clip.gif` in this folder. The mouth moves in time with `speech.wav`.
+
+The other files here are `timeline.json` (the mouth-shape timeline) and `clip.mp4` (the same animation with sound). The render reported 249 frames at 30 fps with 0 mismatched frames, so every frame shows the mouth shape the timeline calls for. The GIF has no sound. I checked the first frame, which is the resting mouth. I did not play the GIF through, so I haven't watched the full animation.
+
+I ran the default timeline with no transcript, so the timing comes from the audio alone.

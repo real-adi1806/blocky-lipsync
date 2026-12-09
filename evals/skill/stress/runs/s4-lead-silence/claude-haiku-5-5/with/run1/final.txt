@@ -1,0 +1,18 @@
+The mouth timeline for lead.wav is made and checks out. The mouth is shut through the quiet start, and it is open for most of the speech.
+
+**Quiet start (0 to 7.23 s):** the mouth is open in 0 of the 216 frames before 7.2 s. The one open frame in the first 217 is at 7.2 s, where the first speech shape begins.
+
+**Overall, from `measure` on one recording (no transcript):**
+- Speech (loud frames): mouth open in 173 of 182 frames, 95.1%.
+- Quiet frames: mouth open in 18 of 277, 6.5%. Leaving out 0.1 s at each speech edge, it is 2 of 248, 0.8%.
+- Speech onsets land within about 0.09 s of the audio, and the mouth closes up to 0.18 s after the sound ends.
+
+**Checks:** `check` says ok. The render reported 0 mismatched frames across 459 frames (0 to 15.3 s).
+
+**Files in the folder:**
+- `timeline.json`
+- `lead_clip.mp4` (with sound)
+- `lead_clip.gif` (silent)
+- `lead_face.blend`
+
+I did not open the render, so I have not looked at it. The "speech" numbers come from a loudness threshold, not from a transcript, and this is one recording. I did not test other voices or languages.

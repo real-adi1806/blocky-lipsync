@@ -1,0 +1,15 @@
+{
+ "task": "s1-mp3-measure",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "run": 1,
+ "seconds": 24.6,
+ "returncode": 0,
+ "cost_usd": 0.00489378,
+ "skill_calls": [
+  "blocky-lipsync"
+ ],
+ "n_commands": 4,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s1-mp3-measure-claude-haiku-5-5-with",
+ "error": ""
+}

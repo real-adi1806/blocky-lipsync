@@ -1,0 +1,11 @@
+I made the mp4, but it is not a real singing lip sync. `song.wav` is a backing track, and the blocky-lipsync tool is built for speech, not music or singing.
+
+**Files in this folder:**
+- `singing_blocky.mp4`: 8 s, H.264 video with AAC audio from `song.wav`. This is the one you asked for.
+- `singing_blocky.gif`: silent copy of the same animation.
+- `timeline.json`: the mouth-shape timeline (27 cues, 30 fps, 240 frames). `check` says ok.
+- `face.blend`: the Blender scene behind the render.
+
+**What it does:** The mouth moves to the audio's loudness and onsets, not to words. The render reported 0 mismatched frames, so the mouth matches the timeline. I did not open the video to watch it.
+
+**What to expect:** If the track has no vocals, the mouth is just reacting to the music. If you have the sung lyrics, or a vocal stem, the tool can give a better timeline, but it will still be a speech-based approximation.

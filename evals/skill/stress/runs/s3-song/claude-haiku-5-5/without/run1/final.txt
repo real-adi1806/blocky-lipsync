@@ -1,0 +1,7 @@
+The singing video is ready: `song_singing.mp4` in the working folder. It's 8 seconds, 360×360 at 30 fps, with the song's audio in AAC.
+
+The mouth was driven by the audio alone, since I had no lyrics to pass in. It follows the sound of the track rather than the actual words. If you give me the lyrics as a text file, I can rebuild the timeline with them for more accurate mouth shapes.
+
+I also left these in the folder:
+- `song_timeline.json`: the mouth-shape timeline (27 cues)
+- `song_singing.blend`: the Blender scene, in case you want to edit it

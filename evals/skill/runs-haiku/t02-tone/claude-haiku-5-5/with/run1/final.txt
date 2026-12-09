@@ -1,0 +1,7 @@
+I did not render a clip, because `narration.wav` doesn't contain speech. It is a steady tone, so there is nothing to lip-sync.
+
+- **Level:** the loudness is the same in every 0.1 s window (about -21 dB RMS, peak -18 dB). Speech would rise and fall.
+- **Pitch:** the file has 5,280 zero crossings in 6 s, which works out to a steady 440 Hz tone.
+- **Timeline:** `blocky-lipsync timeline` gave one cue, all rest shape (`X`), over 180 frames at 30 fps. `check` passes it, but that only means the file is well formed.
+
+The file in this folder is `timeline.json`. Nothing else was made. If you meant to send a different file, or a real voiceover recording, send that one and I'll run the same steps on it.

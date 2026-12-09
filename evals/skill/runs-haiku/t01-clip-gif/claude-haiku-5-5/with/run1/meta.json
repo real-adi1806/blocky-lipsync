@@ -1,0 +1,14 @@
+{
+ "task": "t01-clip-gif",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "run": 1,
+ "seconds": 42.1,
+ "returncode": 0,
+ "cost_usd": 0.005700460000000001,
+ "skill_calls": [
+  "blocky-lipsync"
+ ],
+ "sandbox": "/tmp/work/skills-8dec/blocky-lipsync/evalwork/sbx/runs-haiku/t01-clip-gif-claude-haiku-5-5-with-1",
+ "error": ""
+}

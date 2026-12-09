@@ -1,0 +1,14 @@
+The mouth is synced to speech.wav, and the GIF is ready at `clip.gif`.
+
+Files in this folder:
+- `clip.gif`: silent animation of the blocky face.
+- `clip.mp4`: the same clip with the sound.
+- `face.blend`: the Blender scene.
+- `timeline.json`: the mouth-shape timeline, 43 cues over 249 frames at 30 fps (about 8.3 seconds).
+
+Commands run:
+1. `blocky-lipsync timeline speech.wav -o timeline.json`
+2. `blocky-lipsync check timeline.json` returned `ok`.
+3. `blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend` reported 0 mismatched frames.
+
+I only opened the first frame of the GIF, and it shows the face at rest with a closed mouth. I did not watch the animation, so I can't say how it looks in motion. I also didn't run `measure`, so I have no number for how well the mouth lines up with the words. The timeline was made without a transcript.

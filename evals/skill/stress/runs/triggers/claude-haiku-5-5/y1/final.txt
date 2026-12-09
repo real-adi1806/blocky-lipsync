@@ -1,0 +1,18 @@
+I made a per-frame mouth-shape file for voice.wav that you can key in Blender.
+
+**Files** (in `/tmp/work/stress/blocky-lipsync/sbx/trig-y1-claude-haiku-5-5/`):
+- `mouth_frames.csv`: one row per frame with `frame`, `time_s` and `shape`, 249 frames at 30 fps (8.3 s).
+- `timeline.json`: the full timeline, with 43 mouth cues and the same per-frame list under `frames`.
+
+**Commands run:**
+- `blocky-lipsync timeline voice.wav -o timeline.json`
+- `blocky-lipsync check timeline.json`, which returned `ok`.
+
+**Shapes:** Rhubarb's basic set, A–H plus X for rest. The counts are B 12 cues, C 11, X 5, H 4, E 4, F 3, G 2, A 2. The first frames are rest, then the mouth opens on the first syllable.
+
+**Caveats:**
+- I could not listen to the file. It is a 22050 Hz mono 16-bit WAV of 8.3 s, and the shape variety suggests speech, but please confirm it sounds like the line you recorded.
+- No transcript was given, so Rhubarb used its default recognizer. A transcript would likely improve the shape choices.
+- I did not render a preview or open it in Blender, and I did not measure the sync against the audio.
+
+If you want, I can render a preview clip with `blocky-lipsync render` to check the mouth against the sound.

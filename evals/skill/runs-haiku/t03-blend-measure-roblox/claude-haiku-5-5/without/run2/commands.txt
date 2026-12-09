@@ -1,0 +1,23 @@
+ls -la && cat README.md && which blocky-lipsync && blocky-lipsync --help 2>&1 | head -80
+---
+blocky-lipsync timeline --help 2>&1 | head -40; blocky-lipsync render --help 2>&1 | head -40; blocky-lipsync measure --help 2>&1|head -20; ls /Applications | grep -i -E "roblox|blender"; which blender ffmpeg rhubarb 2>&1; ls ~/Library/Caches 2>/dev/null | grep -i rhub
+---
+blocky-lipsync fetch-rhubarb 2>&1 | tail -5; ffprobe -v error -show_entries stream=sample_rate,channels,bits_per_sample,codec_name,duration -of default=nw=1 speech.wav
+---
+blocky-lipsync timeline speech.wav -o timeline.json 2>&1 | tail -3 && blocky-lipsync check timeline.json 2>&1 | tail -3 && blocky-lipsync measure timeline.json --audio speech.wav 2>&1 | tail -30 && blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -15; ls -la
+---
+blocky-lipsync measure timeline.json --audio speech.wav > measure.json 2>&1; python3 -I -c "
+import json;d=json.load(open('measure.json'))
+print({k:v for k,v in d.items() if not isinstance(v,(list,dict))})
+for k,v in d.items():
+  if isinstance(v,dict): print(k, v)
+print(len(d.get('phrase_edges',d.get('phrases',[]))))
+" ; blocky-lipsync measure timeline.json --audio speech.wav 2>&1 | head -5
+---
+python3 -I -c "
+import json;d=json.load(open('measure.json'))
+print(list(d.keys()))
+for k in d:
+  if k!='by_loudness' and k!='by_loudness_guarded': print(k, json.dumps(d[k])[:600])
+"; python3 -I -c "
+import json;t=json.load(open('timeline.json'));print(t['rhubarb'], t['gate'], t['duration'], t['frame_count'])"; ls /Applications/RobloxStudio.app/Contents/MacOS | head; mdfind 'kMDItemFSName == "*.rbxl"' 2>/dev/null | head -2

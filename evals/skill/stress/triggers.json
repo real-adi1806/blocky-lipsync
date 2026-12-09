@@ -1,0 +1,11 @@
+{
+ "files": {"voice.wav": "../../fixtures/speech.wav"},
+ "queries": [
+  {"id": "y1", "should_trigger": true, "prompt": "I recorded my character's line as voice.wav. Can you work out the mouth shapes for each frame so I can animate his mouth in Blender?"},
+  {"id": "y2", "should_trigger": true, "prompt": "Someone sent me a lip sync timeline JSON for a blocky avatar and I think it has a gap in it. Can you check it and measure how well it lines up with voice.wav?"},
+  {"id": "y3", "should_trigger": true, "prompt": "Make a short clip of a boxy cartoon head saying what is in voice.wav, with the sound in the mp4."},
+  {"id": "n1", "should_trigger": false, "prompt": "Convert voice.wav to a 64 kbps mp3 and tell me how big the file is."},
+  {"id": "n2", "should_trigger": false, "prompt": "I want a realistic 3D human face to lip sync to a podcast clip in Unreal Engine. What is the best way to set that up?"},
+  {"id": "n3", "should_trigger": false, "prompt": "Write me a Python function that trims leading silence from a WAV file using only the standard library."}
+ ]
+}

@@ -1,0 +1,24 @@
+ls -la && cat README.md && which blocky-lipsync && blocky-lipsync --help 2>&1 | head -80
+---
+B=$(which blender); echo "blender=$B"; which ffmpeg; ls /Applications | grep -i -E "roblox|blender"; blocky-lipsync timeline --help; blocky-lipsync render --help; blocky-lipsync measure --help; blocky-lipsync fetch-rhubarb 2>&1 | tail -5
+---
+blocky-lipsync timeline speech.wav -o timeline.json 2>&1 | tail -5 && blocky-lipsync check timeline.json 2>&1 | tail -5
+---
+blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -15; ls -la; echo ---; blocky-lipsync measure timeline.json --audio speech.wav 2>&1 | tail -30
+---
+blocky-lipsync measure timeline.json --audio speech.wav > measure.json 2>&1; python3 -c "
+import json;d=json.load(open('measure.json'))
+print({k:v for k,v in d.items() if not isinstance(v,(list,dict))})
+print(list(d.keys()))
+for k,v in d.items():
+  if isinstance(v,dict): print(k, v)
+"; ls /Applications/RobloxStudio.app/Contents/MacOS 2>/dev/null | head; pgrep -l RobloxStudio; open -Ra RobloxStudio 2>/dev/null; echo rc=$?
+---
+python3 -c "
+import json,statistics as s
+d=json.load(open('measure.json'))
+r=d['loudness_runs']; print('n runs',len(r))
+on=[abs(x['onset_err']) for x in r]; off=[abs(x['offset_err']) for x in r]
+print('onset abs median',round(s.median(on),3),'max',max(on)); print('offset abs median',round(s.median(off),3),'max',max(off))
+print('speech runs', r[0].keys())
+"; blender -b face.blend --python-expr "import bpy;print('OBJ',len(bpy.data.objects),'FRAMES',bpy.context.scene.frame_start,bpy.context.scene.frame_end,'MOUTHS',[o.name for o in bpy.data.objects if 'mouth' in o.name.lower()][:12])" 2>&1 | grep -E "OBJ|Error" ; ffprobe -v error -show_entries format=duration -of csv=p=0 clip.mp4

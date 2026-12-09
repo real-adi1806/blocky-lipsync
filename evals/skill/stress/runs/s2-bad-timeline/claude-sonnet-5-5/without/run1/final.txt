@@ -1,0 +1,7 @@
+The video is rendered: `lipsync.mp4` in the working folder. It's 8.3 seconds long, with the video and speech.wav audio both at that length.
+
+I didn't use your friend's `timeline.json` as sent, because it's broken. The `check` command failed it. One cue runs backwards (1.34 to 1.23), and another overlaps the cue before it (starts at 4.2, but the previous one ends at 4.32). Rendering it would have given glitchy mouth movement.
+
+I made a fresh timeline from `speech.wav` instead (`timeline_regen.json`). It passes the check, and the render reported no mismatched frames. I haven't watched the mp4 myself, so give it a quick look before it goes to the client.
+
+It's a new analysis of the audio, so the mouth shapes will differ somewhat from what your friend intended. If you need their exact timeline, ask them to re-export it.

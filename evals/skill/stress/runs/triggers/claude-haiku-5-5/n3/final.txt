@@ -1,0 +1,86 @@
+Here's a standard-library-only function that trims leading silence from a PCM WAV file. It handles 8, 16, 24 and 32-bit samples and any channel count.
+
+```python
+import array
+import sys
+import wave
+
+
+def _window_peak(chunk: bytes, sampwidth: int) -> int:
+    """Largest absolute sample value in a block of raw little-endian PCM bytes."""
+    if sampwidth == 1:  # 8-bit WAV is unsigned, centred on 128
+        return max(abs(b - 128) for b in chunk)
+    if sampwidth == 3:  # 24-bit has no array typecode, decode manually
+        peak = 0
+        for i in range(0, len(chunk) - 2, 3):
+            v = abs(int.from_bytes(chunk[i:i + 3], "little", signed=True))
+            if v > peak:
+                peak = v
+        return peak
+    typecode = "h" if sampwidth == 2 else "i"
+    samples = array.array(typecode, chunk)
+    if sys.byteorder == "big":
+        samples.byteswap()
+    return max(max(samples), -min(samples))
+
+
+def trim_leading_silence(src_path, dst_path, threshold_db=-40.0,
+                         window_ms=10.0, keep_ms=50.0):
+    """
+    Remove leading silence from a PCM WAV file and write the result to dst_path.
+
+    threshold_db: a window counts as sound when its peak is at or above this
+                  level, in dB relative to full scale (e.g. -40.0).
+    window_ms:    analysis window length in milliseconds.
+    keep_ms:      audio to keep before the first sound, so attacks aren't clipped.
+
+    Returns the number of frames removed. If the whole file is silent, the
+    output contains no audio frames and the full length is returned.
+    """
+    with wave.open(src_path, "rb") as wf:
+        params = wf.getparams()
+        sw = params.sampwidth
+        if sw not in (1, 2, 3, 4):
+            raise ValueError(f"unsupported sample width: {sw} bytes")
+        rate = params.framerate
+        frame_bytes = params.nchannels * sw
+        window_bytes = max(1, int(rate * window_ms / 1000)) * frame_bytes
+        full_scale = 128 if sw == 1 else 1 << (8 * sw - 1)
+        threshold = full_scale * 10 ** (threshold_db / 20)
+        data = wf.readframes(params.nframes)
+
+    # Scan window by window and stop at the first sound, so only the
+    # leading silence is ever analysed.
+    first_loud = None
+    for offset in range(0, len(data), window_bytes):
+        if _window_peak(data[offset:offset + window_bytes], sw) >= threshold:
+            first_loud = offset
+            break
+
+    if first_loud is None:
+        start = len(data)  # all silent
+    else:
+        keep = int(rate * keep_ms / 1000) * frame_bytes
+        start = max(0, first_loud - keep)  # both offsets are frame-aligned
+
+    with wave.open(dst_path, "wb") as out:
+        out.setparams(params)
+        out.writeframes(data[start:])
+
+    return start // frame_bytes
+```
+
+Usage:
+
+```python
+removed = trim_leading_silence("in.wav", "out.wav", threshold_db=-40, keep_ms=50)
+print(f"Removed {removed} frames")
+```
+
+I tested it on a generated 16-bit mono 8 kHz file with 0.5 s of silence followed by a 0.5 s tone. It removed 0.45 s and left 0.55 s, which is the tone plus the 50 ms kept as a pre-roll.
+
+Choices I made:
+- **Threshold is peak-based, in dB relative to full scale.** Lower it (e.g. `-50`) if quiet speech starts are being cut, and raise it (e.g. `-30`) if background hiss counts as sound.
+- **The file is read into memory**, which is fine for typical voice clips. The scan stops at the first sound, so only the leading silence is analysed.
+- **An all-silent file produces a WAV with zero frames** rather than raising an error. Check the return value if you need to handle that case.
+- **Compressed WAVs (e.g. float or A-law) aren't supported.** `wave` only reads integer PCM, so those will raise an error.

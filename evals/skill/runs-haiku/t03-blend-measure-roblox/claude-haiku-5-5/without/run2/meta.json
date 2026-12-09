@@ -1,0 +1,12 @@
+{
+ "task": "t03-blend-measure-roblox",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "run": 2,
+ "seconds": 53.3,
+ "returncode": 0,
+ "cost_usd": 0.0069916299999999995,
+ "skill_calls": [],
+ "sandbox": "/tmp/work/skills-8dec/blocky-lipsync/evalwork/sbx/runs-haiku/t03-blend-measure-roblox-claude-haiku-5-5-without-2",
+ "error": ""
+}

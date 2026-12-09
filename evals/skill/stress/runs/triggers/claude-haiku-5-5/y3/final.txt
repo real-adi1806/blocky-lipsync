@@ -1,0 +1,15 @@
+The clip is ready: `clip.mp4` is an 8.3-second, 360×360 video of a boxy blue cartoon head with the original `voice.wav` audio.
+
+It says: "The thistle-downs flying, though the winds are all still, On the green grass now lying, now mounting the hill."
+
+I got that text from a Whisper transcription (`words.json`), not by listening to the file. All 20 words matched the timings. I then used it as the transcript for the mouth timeline, so the mouth shapes follow the words.
+
+What I ran:
+- `blocky-lipsync words voice.wav -o words.json`
+- `blocky-lipsync timeline voice.wav -t speech.txt --words words.json -o timeline.json` (42 mouth cues, 249 frames at 30 fps)
+- `blocky-lipsync check timeline.json` → ok
+- `blocky-lipsync render timeline.json voice.wav -o clip.mp4` → 0 mismatched frames
+
+I confirmed with ffprobe that the mp4 has an H.264 video stream and an AAC audio stream. I also looked at one extracted frame (at 3 s), which shows the face with its mouth closed. I did not watch the full clip, so I have not checked the mouth motion by eye.
+
+Files are in `/tmp/work/stress/blocky-lipsync/sbx/trig-y3-claude-haiku-5-5/`: `clip.mp4`, `timeline.json`, `words.json`, `speech.txt`, and `frame3s.png`.

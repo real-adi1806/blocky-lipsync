@@ -1,0 +1,11 @@
+The GIF is done: `clip.gif` in this folder. It shows your blocky character saying the 8.3 s poem recording. The GIF has no sound, so I also made `clip.mp4` with the audio.
+
+I didn't open the GIF to look at it. The tool's built-in check found no frame where the mouth shape differed from the planned one (0 mismatches in 249 frames).
+
+On timing, the mouth was open in about 96% of the frames where the man is speaking. It was also open in about 26% of the silent frames. Most of those fall right at the edges of speech: the mouth opens a little early and closes a little late. Counting only silence more than 0.1 s from speech, the figure is 5%.
+
+I didn't give it a transcript, so the mouth shapes come from the audio alone. Adding one with `-t` might make them slightly more accurate.
+
+Other files:
+- `timeline.json`: the mouth-shape timeline.
+- `face.blend`: the Blender scene.

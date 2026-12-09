@@ -1,0 +1,7 @@
+ls -la && blocky-lipsync --help 2>&1 | head -40 && which ffmpeg blender; file speech.wav 2>/dev/null
+---
+blocky-lipsync timeline speech.wav -o timeline.json 2>&1 | tail -20; echo "exit=$?"
+---
+blocky-lipsync check timeline.json 2>&1 | tail -20; echo "exit=$?"
+---
+time blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -30; echo "exit=${PIPESTATUS[0]}"; ls -la

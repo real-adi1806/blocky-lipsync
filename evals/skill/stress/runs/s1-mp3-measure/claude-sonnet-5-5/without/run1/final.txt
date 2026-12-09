@@ -1,0 +1,9 @@
+I made the mp4 with sound: `voice_lipsync.mp4`. It runs 8.3 seconds at 30 fps, and the audio and video lengths match. The mouth timeline is in `timeline.json`.
+
+**How much the mouth is open during speech**
+- The mouth is open on 172 of the 175 frames where the audio is loud (98.3%). That is about 5.7 of 5.8 seconds of speech.
+- Outside speech, 6 of 74 quiet frames have the mouth open (8.1%). If you ignore the 0.1 s either side of each speech stretch, that drops to 0 of 50.
+
+**How I measured it:** The word-timing step needs mlx-whisper, which isn't installed. I used the loud stretches of the audio as the speech spans instead. They run about 0.21–1.65 s, 2.26–3.69 s, 4.45–6.23 s and 6.73–7.93 s.
+
+I used those same spans to close the mouth between phrases. That is why the numbers are good, and it means the open-in-speech and closed-in-silence figures aren't fully independent checks. Before closing the mouth between phrases, the mouth was open on 28% of the quiet frames. It was lingering up to about 0.3 s after phrases ended.

@@ -1,0 +1,16 @@
+{
+ "id": "y3",
+ "model": "claude-haiku-5-5",
+ "should_trigger": true,
+ "triggered": true,
+ "correct": true,
+ "cost_usd": 0.0059842,
+ "seconds": 35.0,
+ "commands": [
+  "ls -la && blocky-lipsync --help 2>&1 | head -40; which ffmpeg blender; ffprobe -hide_banner -show_entries format=duration -of csv=p=0 voice.wav 2>&1 | head -3",
+  "ffprobe -hide_banner voice.wav 2>&1 | tail -4; blocky-lipsync timeline --help 2>&1 | head -30; blocky-lipsync words --help 2>&1 | head -20",
+  "blocky-lipsync words voice.wav -o words.json 2>&1 | tail -20; cat words.json 2>/dev/null | head -c 2000",
+  "printf '%s\\n' \"The thistle-downs flying, though the winds are all still, On the green grass now lying, now mounting the hill.\" > speech.txt && blocky-lipsync timeline voice.wav -t speech.txt --words words.json -o timeline.json 2>&1 | tail -5 && blocky-lipsync check timeline.json 2>&1 | tail -5 && blocky-lipsync render timeline.json voice.wav -o clip.mp4 2>&1 | tail -8; ls -la clip.mp4 2>&1",
+  "ffprobe -hide_banner -show_entries stream=codec_type,codec_name,width,height,duration -of compact clip.mp4 2>&1; ffmpeg -hide_banner -loglevel error -y -ss 3 -i clip.mp4 -frames:v 1 frame3s.png && ls -la frame3s.png"
+ ]
+}

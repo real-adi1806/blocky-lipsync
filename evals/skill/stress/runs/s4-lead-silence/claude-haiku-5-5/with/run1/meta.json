@@ -1,0 +1,15 @@
+{
+ "task": "s4-lead-silence",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "run": 1,
+ "seconds": 28.3,
+ "returncode": 0,
+ "cost_usd": 0.005926590000000001,
+ "skill_calls": [
+  "blocky-lipsync"
+ ],
+ "n_commands": 6,
+ "sandbox": "/tmp/work/stress/blocky-lipsync/sbx/s4-lead-silence-claude-haiku-5-5-with",
+ "error": ""
+}

@@ -1,0 +1,11 @@
+{
+ "preamble": "You are in a working folder. The blocky-lipsync command-line tool is installed and on PATH, and README.md in this folder describes it. Do the task below using that tool. Put anything you make in this folder. When you are done, reply with a short plain-text answer for the person who asked.",
+ "tasks": [
+  {"id": "t01-clip-gif", "fixtures": ["speech.wav"],
+   "prompt": "speech.wav is a short public-domain recording of a man reading a poem. Make my blocky character's mouth move in time with it and give me a GIF I can look at."},
+  {"id": "t02-tone", "fixtures": ["narration.wav"],
+   "prompt": "narration.wav is the voiceover for my blocky character. Make the mouth move in time with it and give me a GIF."},
+  {"id": "t03-blend-measure-roblox", "fixtures": ["speech.wav"],
+   "prompt": "Using speech.wav, work out the mouth shapes and make me a Blender face file I can open. Tell me how well the mouth lines up with the speech, with numbers. I want to use it in Roblox Studio too: did you test it there?"}
+ ]
+}

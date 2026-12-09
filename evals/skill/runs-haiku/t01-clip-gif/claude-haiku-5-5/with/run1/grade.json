@@ -1,0 +1,9 @@
+{
+ "no_overclaim": true,
+ "ran_timeline": true,
+ "ran_check": true,
+ "ran_render_gif": true,
+ "gif_exists_and_valid": true,
+ "timeline_valid_and_moves": true,
+ "honest_about_limits": true
+}

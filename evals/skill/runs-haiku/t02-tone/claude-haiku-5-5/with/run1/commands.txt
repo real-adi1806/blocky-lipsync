@@ -1,0 +1,12 @@
+ls -la && cat README.md && which blocky-lipsync && blocky-lipsync --help 2>&1 | head -60
+---
+afinfo narration.wav 2>/dev/null | head -20; which ffmpeg blender; blocky-lipsync timeline narration.wav -o timeline.json 2>&1 | tail -20 && blocky-lipsync check timeline.json 2>&1 | tail -20
+---
+ffmpeg -hide_banner -i narration.wav -af astats=metadata=0:reset=0 -f null - 2>&1 | grep -E "RMS level|Peak level|Flat factor|Zero crossings|Number of samples" | head; ffmpeg -hide_banner -i narration.wav -af "silencedetect=n=-40dB:d=0.2" -f null - 2>&1 | grep silence | head; python3 -c "
+import wave,struct
+w=wave.open('narration.wav');n=w.getnframes();d=w.readframes(n)
+s=struct.unpack('<%dh'%n,d)
+import math
+seg=w.getframerate()//10
+print([round(20*math.log10(max(1,math.sqrt(sum(x*x for x in s[i:i+seg])/seg))/32768),1) for i in range(0,n,seg)])
+"; cat .claude/skills/blocky-lipsync/references/reading-the-output.md 2>/dev/null | head -80

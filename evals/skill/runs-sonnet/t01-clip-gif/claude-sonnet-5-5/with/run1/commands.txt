@@ -1,0 +1,4 @@
+cat README.md; ls
+---
+blocky-lipsync --help | head -20; ffprobe -hide_banner speech.wav 2>&1 | grep -E "Duration|Audio"; blocky-lipsync timeline speech.wav -o timeline.json && blocky-lipsync check timeline.json && blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend; ls -la; python3 -c "
+import json,collections;d=json.load(open('timeline.json'));print(collections.Counter(d['frames']))"

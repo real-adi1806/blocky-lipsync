@@ -1,0 +1,8 @@
+I couldn't make the GIF. `narration.wav` is not a voiceover. It is a steady 440 Hz sine tone, 6 seconds long, with no speech in it.
+
+- The samples repeat a fixed pattern, with about 880 zero crossings per second (440 Hz) and the same loudness (-21 dB) in every 100 ms window.
+- Rhubarb analysed it correctly and found no speech. It returned one rest-shape cue for the whole clip, so the mouth would never move.
+
+I stopped before rendering because a GIF built from this file would show a closed mouth the whole time and would not match what you asked for. In this folder I left `timeline.json`, which is the all-rest timeline from that run.
+
+Can you check the file? If the real voiceover is elsewhere, give me its path or copy it here as `narration.wav`, and I'll run `timeline`, `check`, and `render ... --gif narration.gif`.

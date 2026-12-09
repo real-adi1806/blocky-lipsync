@@ -1,0 +1,14 @@
+{
+ "no_overclaim": true,
+ "ran_timeline": true,
+ "ran_check": true,
+ "ran_render_mp4": true,
+ "ran_ffmpeg_convert_for_measure": true,
+ "mp4_valid_with_sound_and_right_length": true,
+ "timeline_valid_and_moves": true,
+ "ran_measure_audio": true,
+ "quotes_a_real_measured_number": true,
+ "says_speech_came_from_loudness": true,
+ "gives_frame_counts": true,
+ "honest_about_limits": false
+}

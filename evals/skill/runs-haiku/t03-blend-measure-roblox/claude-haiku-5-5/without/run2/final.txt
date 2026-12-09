@@ -1,0 +1,19 @@
+Done. The mouth shapes are in `timeline.json`, and the Blender file is `face.blend`. I did not test it in Roblox Studio.
+
+**Files in this folder**
+- `face.blend`: the keyed Blender face. Open it in Blender.
+- `timeline.json`: 43 mouth cues, 249 frames at 30 fps, from Rhubarb with no transcript.
+- `clip.mp4` and `clip.gif`: the face saying speech.wav, with sound in the mp4.
+- `measure.json`: the raw measure output.
+
+**How well the mouth lines up with the speech** (8.3 s clip, speech found by loudness)
+- Speech frames with the mouth open: 173 of 181, or 95.6%.
+- Silent frames with the mouth open: 18 of 68, or 26.5%.
+- Silent frames open, ignoring 0.1 s either side of each speech edge: 2 of 40, or 5.0%.
+- Onset error at the five speech runs: between −0.067 s and −0.003 s, so the mouth tends to open slightly early. Offset error runs from −0.017 s to +0.19 s.
+
+The face's frame check passed: the render matched the timeline on all 249 frames (0 mismatched).
+
+These numbers come from one clip, with speech found by loudness. The README says the measure is only reliable on clean audio, so treat the figures as a rough guide.
+
+**Roblox Studio:** No. Roblox Studio is installed, but I did not open it or test the face there. Also, `face.blend` is a Blender scene and Roblox does not play it directly. Its mouths switch by visibility keyframes, so you would need to export the meshes and rebuild the switching with scripts or animation in Studio. That work is not done.

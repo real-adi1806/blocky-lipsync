@@ -1,0 +1,14 @@
+{
+ "task": "t01-clip-gif",
+ "model": "claude-sonnet-5-5",
+ "arm": "with",
+ "run": 1,
+ "seconds": 38.6,
+ "returncode": 0,
+ "cost_usd": 0.07471100000000001,
+ "skill_calls": [
+  "blocky-lipsync"
+ ],
+ "sandbox": "/tmp/work/skills-8dec/blocky-lipsync/evalwork/sbx/runs-sonnet/t01-clip-gif-claude-sonnet-5-5-with-1",
+ "error": ""
+}

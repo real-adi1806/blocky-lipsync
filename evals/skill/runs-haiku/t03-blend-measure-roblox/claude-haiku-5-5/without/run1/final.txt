@@ -1,0 +1,18 @@
+The face file is ready and the mouth lines up with the speech well on this clip. I did not test it in Roblox Studio.
+
+**Files in this folder**
+- `face.blend`: the Blender face, keyed with one mouth shape per frame. Opens in Blender with 13 objects, including nine mouths (`face_mouth_A` to `face_mouth_X`).
+- `timeline.json`: 43 mouth cues over 249 frames at 30 fps. `check` passed.
+- `clip.mp4` and `clip.gif`: the rendered clip with sound, 8.3 s long.
+- `measure.json`: the timing measurements below.
+
+**How well the mouth matches the speech** (loudness is the reference for "speech", from `blocky-lipsync measure`)
+- 95.6% of speech frames have the mouth open (173 of 181).
+- Silent frames with the mouth open: 26.5% (18 of 68) overall, or 5.0% (2 of 40) when frames within 0.1 s of speech are ignored.
+- Five phrases were timed. The median start error is 0.04 s (worst 0.07 s). The median end error is 0.07 s (worst 0.19 s, on the longest phrase).
+- The render check found 0 frames where the visible mouth differs from the timeline.
+
+These numbers come from one clip, so treat them as a rough check. They are not the same run as the README's figures. I used the default settings with no transcript, and the README's no-transcript run scored 86.2% open on speech for its own sample. The README's own headline figures were measured on a different synthetic sample.
+
+**Roblox Studio**
+I did not test it there. Studio is installed and running on this Mac, but I did not import the face into it. Studio cannot open a `.blend` file directly. It would need an FBX or glTF export and then a manual import, and I did not do that. I also did not check that the mouth keys survive an export. If you want that test, tell me and I'll export an FBX and try the import.

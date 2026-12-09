@@ -1,0 +1,15 @@
+{
+ "id": "y1",
+ "model": "claude-haiku-5-5",
+ "should_trigger": true,
+ "triggered": true,
+ "correct": true,
+ "cost_usd": 0.004914539999999999,
+ "seconds": 23.6,
+ "commands": [
+  "ls -la && (blocky-lipsync --help 2>&1 | head -40); which ffmpeg blender rhubarb 2>&1",
+  "afinfo voice.wav 2>/dev/null | grep -E \"Data format|duration|estimated\" ; blocky-lipsync timeline voice.wav -o timeline.json 2>&1 | tail -5 && blocky-lipsync check timeline.json 2>&1 | tail -5 && python3 -c \"\nimport json;d=json.load(open('timeline.json'));print(d.keys() if isinstance(d,dict) else type(d))\ncues=d.get('mouthCues',d.get('cues',[]));print(len(cues));print(cues[:5]);\nfrom collections import Counter;print(Counter(c['value'] for c in cues))\"",
+  "python3 -I -c \"\nimport json\nfrom collections import Counter\nd=json.load(open('timeline.json'))\nprint(d['format'],d['fps'],d['duration'],d['frame_count'],d['audio'],d['rhubarb'],d['gate'])\nprint(d['frames'][:3], len(d['frames']))\nprint(Counter(c['shape'] for c in d['cues']))\n\"",
+  "python3 -I -c \"\nimport json,csv\nd=json.load(open('timeline.json'))\nwith open('mouth_frames.csv','w',newline='') as f:\n    w=csv.writer(f); w.writerow(['frame','time_s','shape'])\n    for i,s in enumerate(d['frames']): w.writerow([i+1,round(i/d['fps'],4),s])\n\" && head -5 mouth_frames.csv && wc -l mouth_frames.csv && python3 -I -c \"\nimport json;d=json.load(open('timeline.json'));print(''.join(d['frames'][:60]))\""
+ ]
+}

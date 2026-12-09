@@ -1,0 +1,7 @@
+I didn't render a GIF, because the file doesn't contain speech.
+
+**What's wrong with `narration.wav`:** it is a steady tone, not a voiceover. Every 100 ms window has the same loudness (RMS 2896) and the same zero-crossing count (87), which works out to a pure tone of about 435 Hz throughout the 6.0 s clip. Rhubarb correctly found nothing to lip-sync. It returns one rest-shape cue for the whole clip, and the `pocketSphinx` and `phonetic` recognizers both gave the same result. A mouth driven by this timeline would stay closed the whole time.
+
+**What I did:** I fetched the official Rhubarb 1.14.0 release (the tool had no binary cached), built `timeline.json` from `narration.wav`, and confirmed it passes `check`. The folder also has `timeline_phonetic.json`, a second run with the phonetic recognizer, which is identical in content.
+
+**What I need from you:** the actual voiceover recording. If it is a different file, or the one you meant was overwritten or mis-exported, send me that and I'll make the timeline, render the GIF, and run `measure` against it.

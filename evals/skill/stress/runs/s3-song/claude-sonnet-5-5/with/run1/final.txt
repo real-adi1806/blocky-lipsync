@@ -1,0 +1,7 @@
+I made the video, but the mouth movement is only a rough fit. I haven't watched the clip, only checked that it rendered.
+
+The file is `song_sing.mp4` in this folder. It's 8 seconds, 360×360, 30 fps, with `song.wav` as the sound. The mouth timeline is in `tl.json`.
+
+The lip-sync tool is built for speech, not music. It found no real words in the track, so it guessed mouth shapes from the sound. The mouth moves and stays on the beat of the audio, but it isn't singing any actual syllables. The sound is continuous for the whole 8 seconds, so the mouth is open about 80% of the time. That's the tool's own measure.
+
+For a proper match, send the vocal on its own, without the backing, or give me the lyrics with timing. I can redo it with either.

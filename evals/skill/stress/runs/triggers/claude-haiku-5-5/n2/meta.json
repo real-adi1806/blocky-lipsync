@@ -1,0 +1,10 @@
+{
+ "id": "n2",
+ "model": "claude-haiku-5-5",
+ "should_trigger": false,
+ "triggered": false,
+ "correct": true,
+ "cost_usd": 0.0028747499999999997,
+ "seconds": 12.5,
+ "commands": []
+}

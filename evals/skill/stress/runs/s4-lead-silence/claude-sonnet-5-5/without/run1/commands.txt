@@ -1,0 +1,20 @@
+ls; blocky-lipsync --help 2>&1 | head -50; ffprobe -hide_banner lead.wav 2>&1 | tail -5
+---
+blocky-lipsync timeline --help; blocky-lipsync measure --help
+---
+blocky-lipsync words --help | head -20; blocky-lipsync words lead.wav -o lead.words.json 2>&1 | tail -5; ls
+---
+blocky-lipsync timeline lead.wav -o lead.timeline.json 2>&1 | tail -5; ls
+---
+blocky-lipsync check lead.timeline.json; blocky-lipsync measure lead.timeline.json --audio lead.wav; head -c 600 lead.timeline.json; ffmpeg -hide_banner -i lead.wav -af silencedetect=n=-35dB:d=0.3 -f null - 2>&1 | grep silence
+---
+python3 -I -c "
+import json
+d=json.load(open('lead.timeline.json'));fps=30
+op=[0]*459
+for c in d['cues']:
+    for f in range(round(c['start']*fps),min(459,round(c['end']*fps))):
+        op[f]=c['shape'] not in 'AX'
+n=int(7.2*fps);print(n,sum(op[:n]),sum(op[n:]),len(op)-n)
+print([ (c['start'],c['end'],c['shape']) for c in d['cues'] if c['start']<7.3][:4])
+"

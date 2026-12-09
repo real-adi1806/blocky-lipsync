@@ -1,0 +1,5 @@
+ls -la && blocky-lipsync --help 2>&1 | head -50 && file narration.wav 2>/dev/null; ls -la narration.wav
+---
+blocky-lipsync timeline narration.wav -o timeline.json 2>&1 | tail -20; echo "---"; blocky-lipsync check timeline.json 2>&1 | tail -20
+---
+cat timeline.json | head -c 800; echo; ffmpeg -hide_banner -i narration.wav -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume|Duration"; ffmpeg -hide_banner -i narration.wav -af "astats=metadata=0:reset=0" -f null - 2>&1 | grep -E "RMS level|Peak level|Zero crossings" | head -4

@@ -1,0 +1,14 @@
+{
+ "task": "t02-tone",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "run": 2,
+ "seconds": 15.1,
+ "returncode": 0,
+ "cost_usd": 0.00446285,
+ "skill_calls": [
+  "blocky-lipsync"
+ ],
+ "sandbox": "/tmp/work/skills-8dec/blocky-lipsync/evalwork/sbx/runs-haiku/t02-tone-claude-haiku-5-5-with-2",
+ "error": ""
+}

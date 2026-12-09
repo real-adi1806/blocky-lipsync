@@ -1,0 +1,5 @@
+The video is ready: `client_lipsync.mp4` in the working folder (360×360, 30 fps, 8.3 s, H.264 video with AAC audio from speech.wav).
+
+Your friend's timeline.json was broken. Two cues had bad times: cue 10 ended before it started, and cues 10 and 25 overlapped their neighbours. The render would have gone wrong there, so I didn't use it. I regenerated the timeline from speech.wav with `blocky-lipsync timeline`, which passes `check`. The result has the same 43 cues and the same mouth shapes as your friend's file, with the timing corrected. The original timeline.json is unchanged, and the regenerated one is `timeline.regen.json`.
+
+I didn't watch the whole video. I checked one frame, which shows the blocky face. The render reported 0 mismatched frames.

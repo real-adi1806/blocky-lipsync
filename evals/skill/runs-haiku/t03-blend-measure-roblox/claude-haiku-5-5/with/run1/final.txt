@@ -1,0 +1,19 @@
+The mouth timeline, the Blender face and the renders are done, and the mouth lines up with the speech reasonably well. I did not test anything in Roblox Studio.
+
+**Files in this folder**
+- `timeline.json`: 43 mouth cues over 249 frames at 30 fps. `check` returned `ok`.
+- `face.blend`: the Blender face, keyed per frame. It opens headless with 13 objects (head, body, eyes and nine mouth shapes).
+- `clip.mp4`: 8.3 s with sound (H.264 video and AAC audio). The render's own check found 0 frames where the visible mouth differed from the timeline.
+- `clip.gif`: the same clip, silent.
+
+I made the timeline from the audio alone, with no transcript and the default recognizer.
+
+**How well the mouth lines up (`measure`, loudness used as the speech reference)**
+- Speech frames with the mouth open: 173 of 181, or 95.6%.
+- Silent frames with the mouth open: 18 of 68, or 26.5%. Most of these are the frames just before speech starts, so I think it is anticipation, not a fault.
+- Silent frames open when ignoring 0.1 s either side of speech: 2 of 40, or 5.0%.
+- Phrase edges: the mouth opens within 0.003 to 0.067 s of speech onset, so it can start slightly early. It closes 0.017 to 0.19 s after speech ends, so it can linger on the last word.
+
+These numbers are against a loudness heuristic. That heuristic works on clean audio like this file and is weak on noisy recordings. I did not check the speech content by ear, so the "speech" label rests on the file name and the loudness profile.
+
+**Roblox Studio:** No. There is no Roblox Studio in this environment, and the tool ships no Roblox content or script. The `.blend` file would need exporting to a format Roblox accepts, and I have not checked that route. Roblox's terms also restrict using its own avatar models outside Roblox.

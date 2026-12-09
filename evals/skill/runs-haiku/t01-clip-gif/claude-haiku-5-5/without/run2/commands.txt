@@ -1,0 +1,5 @@
+ls -la && cat README.md && which blocky-lipsync
+---
+blocky-lipsync timeline speech.wav -o timeline.json 2>&1 | tail -20 && blocky-lipsync check timeline.json 2>&1 | tail -5
+---
+blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif 2>&1 | tail -20; ls -la

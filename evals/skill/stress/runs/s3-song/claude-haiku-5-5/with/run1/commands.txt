@@ -1,0 +1,7 @@
+ls -la && blocky-lipsync --help 2>&1 | head -80 && ffprobe -hide_banner song.wav 2>&1 | tail -5
+---
+blocky-lipsync timeline song.wav -o timeline.json 2>&1 | tail -20; blocky-lipsync check timeline.json 2>&1 | tail -5; python3 -c "import json;d=json.load(open('timeline.json'));c=d.get('mouthCues',d);print(len(c));print(set(x['value'] for x in c))" 2>&1 | tail -3
+---
+python3 -c "import json;d=json.load(open('timeline.json'));print(list(d.keys()) if isinstance(d,dict) else type(d)); print(json.dumps(d)[:600])"; blocky-lipsync measure timeline.json --audio song.wav 2>&1 | tail -15
+---
+blocky-lipsync render timeline.json song.wav -o singing_blocky.mp4 --gif singing_blocky.gif --blend face.blend 2>&1 | tail -8; ls -la singing_blocky.* face.blend 2>&1; ffprobe -hide_banner -show_entries stream=codec_type,codec_name,duration singing_blocky.mp4 2>&1 | grep -E "codec|duration"

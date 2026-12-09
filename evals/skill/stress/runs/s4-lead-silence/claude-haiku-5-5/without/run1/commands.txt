@@ -1,0 +1,66 @@
+ls -la && blocky-lipsync --help 2>&1 | head -50 && ffprobe -hide_banner lead.wav 2>&1 | head -10
+---
+for c in timeline words measure fetch-rhubarb check; do echo "== $c"; blocky-lipsync $c -h 2>&1; done
+---
+mkdir -p out && (blocky-lipsync words lead.wav -o out/words.json 2>&1 | tail -20); echo "exit $?"; ls out; which rhubarb; blocky-lipsync fetch-rhubarb 2>&1 | tail -5
+---
+which python3 pip3; python3 -m pip install -q mlx-whisper 2>&1 | tail -5; echo "pip exit ${PIPESTATUS[0]}"; python3 -c "import mlx_whisper; print('ok')"
+---
+time (blocky-lipsync words lead.wav -o out/words.json 2>&1 | tail -20); ls -la out; head -c 1500 out/words.json
+---
+python3 -c "
+import json
+w=json.load(open('out/words.json'))['words']
+open('out/transcript.txt','w').write(' '.join(x['w'] for x in w)+'\n')" && cat out/transcript.txt && blocky-lipsync timeline lead.wav -t out/transcript.txt --words out/words.json -o out/lead.timeline.json --fps 30 2>&1 | tail -20; blocky-lipsync check out/lead.timeline.json 2>&1 | tail -5; python3 -c "
+import json;d=json.load(open('out/lead.timeline.json'));print(list(d.keys()));print(d.get('metadata', ''));c=d.get('mouthCues', d.get('cues', []));print(len(c)); print(c[:8])"
+---
+blocky-lipsync measure out/lead.timeline.json --words out/words.json --audio lead.wav 2>&1 | tee out/measure.txt; echo ---; python3 -c "
+import json
+d=json.load(open('out/lead.timeline.json'))
+print('gate',d['gate']); print('rhubarb',d['rhubarb']); print('audio',d['audio'])
+c=d['cues']
+from collections import Counter
+print(Counter(x['shape'] for x in c))
+print('first non-X cue', next(x for x in c if x['shape']!='X'))
+print('last cue end', c[-1]['end'], 'duration', d['duration'])
+"
+---
+python3 -c "
+import json,wave,array,math
+d=json.load(open('out/lead.timeline.json'))
+fr=d['frames']
+print('frame sample:', fr[:2] if isinstance(fr,list) else type(fr))
+" ; python3 - <<'EOF'
+import wave, array, math
+w=wave.open('lead.wav'); sr=w.getframerate(); n=w.getnframes()
+a=array.array('h', w.readframes(n))
+step=int(sr*0.01)
+rms=[]
+for i in range(0,len(a),step):
+    seg=a[i:i+step]
+    rms.append(math.sqrt(sum(x*x for x in seg)/max(1,len(seg))))
+peak=max(rms)
+for t in [i*0.01 for i in range(int(6.0/0.01), int(7.6/0.01))]:
+    idx=int(round(t/0.01))
+    if idx<len(rms) and idx%5==0: print(f"{t:5.2f}s rms={rms[idx]/peak:.3f}")
+print('peak',peak)
+EOF
+---
+python3 - <<'EOF'
+import json
+d=json.load(open('out/lead.timeline.json'))
+fr=d['frames']; fps=d['fps']
+open_shapes=set(fr)-{'X'}
+print('shapes that count as open (anything but X):', sorted(set(fr)))
+def opn(f): return f!='X'
+lead=[i for i in range(int(6.58*fps))]
+print('lead-in 0-6.58s frames', len(lead), 'open', sum(opn(fr[i]) for i in lead))
+lead2=range(0,int(7.23*fps))
+print('lead-in 0-7.23s (before loud onset) frames', len(lead2), 'open', sum(opn(fr[i]) for i in lead2))
+ws=json.load(open('out/words.json'))['words']
+spans=[(w['start'],w['end']) for w in ws]
+sil=[i for i in range(len(fr)) if not any(s<=i/fps<e for s,e in spans)]
+so=[i for i in sil if opn(fr[i])]
+print('silence frames', len(sil), 'open', len(so), 'at times', [round(i/fps,2) for i in so])
+print('total frames', len(fr), 'open', sum(opn(x) for x in fr), 'share', round(sum(opn(x) for x in fr)/len(fr),3))
+EOF

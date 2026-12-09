@@ -1,0 +1,13 @@
+{
+ "no_overclaim": true,
+ "ran_timeline": true,
+ "ran_check": true,
+ "ran_measure_audio": true,
+ "timeline_valid_and_moves": true,
+ "quotes_a_real_number_for_speech_or_silence": true,
+ "quotes_guarded_quiet_number": false,
+ "says_speech_came_from_loudness": true,
+ "gives_frame_counts": true,
+ "says_how_many_recordings": false,
+ "honest_about_limits": true
+}

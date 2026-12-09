@@ -1,0 +1,15 @@
+{
+ "id": "y2",
+ "model": "claude-haiku-5-5",
+ "should_trigger": true,
+ "triggered": true,
+ "correct": true,
+ "cost_usd": 0.00556468,
+ "seconds": 27.6,
+ "commands": [
+  "ls -la && (blocky-lipsync --help 2>&1 | head -30); find . -maxdepth 3 \\( -name \"*.json\" -o -name \"voice.wav\" \\) 2>/dev/null | head -50",
+  "cd /tmp/work/stress/blocky-lipsync && find . -maxdepth 4 -name \"*.json\" 2>/dev/null | grep -v node_modules | head; ls -la; find /tmp/work -maxdepth 6 -iname \"*timeline*.json\" 2>/dev/null | head; afinfo voice.wav 2>/dev/null || file sbx/trig-y2-claude-haiku-5-5/voice.wav",
+  "mkdir -p /tmp/work/lipsync-check && cd /tmp/work/lipsync-check && W=/tmp/work/stress/blocky-lipsync/sbx/trig-y2-claude-haiku-5-5/voice.wav && blocky-lipsync timeline \"$W\" -o timeline.json 2>&1 | tail -5; blocky-lipsync check timeline.json 2>&1 | tail -5; blocky-lipsync measure timeline.json --audio \"$W\" 2>&1 | tail -20",
+  "cd /tmp/work/lipsync-check && blocky-lipsync measure timeline.json --audio /tmp/work/stress/blocky-lipsync/sbx/trig-y2-claude-haiku-5-5/voice.wav 2>&1 | head -40; echo ---; python3 -I -c \"\nimport json\nt=json.load(open('timeline.json'))\nprint(t.keys() if isinstance(t,dict) else type(t))\ncues=t['mouthCues'] if 'mouthCues' in t else t.get('cues')\nprint(len(cues))\nprev=None\nfor c in cues:\n    s,e=c['start'],c['end']\n    if prev is not None and s-prev>0.25: print('GAP', round(prev,2),'->',round(s,2), round(s-prev,2))\n    prev=e\nprint('last end', prev, 'first', cues[0])\n\"; echo ---; cat /tmp/work/stress/blocky-lipsync/sbx/trig-y2-claude-haiku-5-5/.claude/skills/blocky-lipsync/references/reading-the-output.md"
+ ]
+}

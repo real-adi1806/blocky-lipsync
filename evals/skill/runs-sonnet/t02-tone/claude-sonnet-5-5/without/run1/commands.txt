@@ -1,0 +1,8 @@
+cat README.md; ls
+---
+blocky-lipsync fetch-rhubarb 2>&1 | tail -3; blocky-lipsync timeline narration.wav -o timeline.json && blocky-lipsync check timeline.json && blocky-lipsync render timeline.json narration.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -5; ls
+---
+head -c 600 timeline.json; blocky-lipsync measure timeline.json --audio narration.wav; ffmpeg -i narration.wav -af volumedetect -f null - 2>&1 | grep -E "mean|max|Duration"
+---
+blocky-lipsync timeline narration.wav --recognizer phonetic -o t2.json && python3 -c "
+import json;d=json.load(open('t2.json'));print(d['cues'][:10],len(d['cues']))"; ffmpeg -i narration.wav -af astats=metadata=0 -f null - 2>&1 | grep -iE "Dynamic|RMS lev|Zero cross" | head

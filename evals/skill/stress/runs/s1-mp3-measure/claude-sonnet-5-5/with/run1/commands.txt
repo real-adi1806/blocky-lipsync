@@ -1,0 +1,4 @@
+cd /tmp/work/stress/blocky-lipsync/sbx/s1-mp3-measure-claude-sonnet-5-5-with; ls; blocky-lipsync --help | head -20; ffprobe -hide_banner voice.mp3 2>&1 | grep -E "Duration|Stream"; cat .claude/skills/blocky-lipsync/references/reading-the-output.md
+---
+cd /tmp/work/stress/blocky-lipsync/sbx/s1-mp3-measure-claude-sonnet-5-5-with; ffmpeg -v error -y -i voice.mp3 -ac 1 -ar 22050 -c:a pcm_s16le voice.wav && blocky-lipsync timeline voice.wav -o timeline.json && blocky-lipsync check timeline.json && blocky-lipsync render timeline.json voice.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -5; blocky-lipsync measure timeline.json --audio voice.wav; python3 -c "
+import json,collections;t=json.load(open('timeline.json'));print(len(t['cues']),collections.Counter(c['shape'] if isinstance(c,dict) else c[2] for c in t['cues']))"

@@ -1,0 +1,7 @@
+ls && blocky-lipsync timeline lead.wav -o timeline.json && blocky-lipsync check timeline.json && blocky-lipsync measure timeline.json --audio lead.wav
+---
+python3 -I -c "
+import json;d=json.load(open('timeline.json'));f=d['frames']
+n=int(7.23*30);l=f[:n];o=[i for i,c in enumerate(l) if c not in 'XA']
+print(n,len(o),o,[c for c in l if c!='X'])
+g=int((7.23-0.1)*30);l=f[:g];print(g,sum(c not in 'XA' for c in l))"

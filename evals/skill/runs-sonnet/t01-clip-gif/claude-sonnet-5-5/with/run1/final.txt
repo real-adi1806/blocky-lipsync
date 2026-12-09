@@ -1,0 +1,11 @@
+Your blocky character now says the poem, and there's a GIF of it.
+
+I ran Rhubarb on `speech.wav`, which is 8.3 s of mono speech. That gave 43 mouth cues over 249 frames at 30 fps. The mouth shapes are mixed: about 52 rest frames and the rest across open and closed shapes. So it isn't stuck on one shape. The timeline passed `check`, and the render confirmed the visible mouth matched the timeline on every frame.
+
+I haven't opened the GIF, so I haven't looked at how well the mouth lines up by eye. I didn't run the `measure` step. I also didn't give Rhubarb a transcript, so the shapes come from the audio alone.
+
+Files are in this folder:
+- `clip.gif` is the silent GIF.
+- `clip.mp4` is the same clip with sound.
+- `timeline.json` holds the mouth cues.
+- `face.blend` is the Blender scene if you want to edit it.

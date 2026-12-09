@@ -1,0 +1,5 @@
+ls -la && cat README.md && blocky-lipsync --help && file speech.wav 2>/dev/null; which ffmpeg blender
+---
+blocky-lipsync timeline speech.wav -o timeline.json && blocky-lipsync check timeline.json && blocky-lipsync render timeline.json speech.wav -o clip.mp4 --gif clip.gif --blend face.blend 2>&1 | tail -20 && blocky-lipsync measure timeline.json --audio speech.wav 2>&1 | tail -40; ls -la
+---
+blocky-lipsync measure timeline.json --audio speech.wav > measure.json 2>&1; head -30 measure.json; grep -n "^  \"" measure.json | head; ls /Applications 2>/dev/null | grep -i roblox; echo done

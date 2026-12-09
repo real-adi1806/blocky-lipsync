@@ -1,0 +1,14 @@
+I made the mouth timeline, and the mouth lines up well with the speech. It's in `lead.timeline.json`: 43 cues, 459 frames at 30 fps, and `check` says it's valid.
+
+**Quiet part at the start**
+- The audio is silent from 0 to about 7.2 s, and he starts talking at about 7.23 s.
+- The mouth is open in 0 of the 216 frames in that stretch (0%). It is one closed-mouth cue from 0.00 to 7.20 s.
+
+**Speech**
+- The mouth is open in 173 of the 182 frames where the audio is loud (95.1%).
+- Over all the quiet frames in the clip, the mouth is open in 18 of 277 (6.5%). Those are mostly the short gaps between phrases and the edges of words.
+- If you ignore 0.1 s on each side of the speech, the mouth is open in only 2 of 248 quiet frames (0.8%).
+- There are five stretches of speech. The mouth starts opening 0.01 to 0.09 s early or late compared with the audio, and the largest offset is 0.087 s early.
+- The mouth closes 0.03 to 0.18 s after the sound stops in four of the five stretches, and 0.03 to 0.04 s early in the other two. The longest lag is 0.18 s, at the end of the third stretch (about 10.7 s).
+
+I couldn't get word timings because the `words` command needs mlx-whisper, which isn't installed. So I measured against loudness in the audio rather than against words. That works here because the clip is clean.

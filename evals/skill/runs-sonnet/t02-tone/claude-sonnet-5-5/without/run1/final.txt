@@ -1,0 +1,11 @@
+I made `clip.gif`, but the mouth in it doesn't move, and I think `narration.wav` isn't speech.
+
+The file is 6 s of steady audio at about -21 dB. Its zero-crossing count works out to roughly 440 Hz, which looks like a constant tone. Rhubarb, the tool's mouth-shape detector, found no speech in it. It returned a single "rest" shape for the whole 6 s, and the phonetic recognizer gave the same result. The face is therefore closed for every frame. The render checked out, with 0 mismatched frames, but it only reproduces that closed mouth.
+
+I didn't want to hand you a GIF with invented mouth movement. If you send the real voiceover, or a transcript if you have one, I can rerun it quickly. Rhubarb works best on English speech.
+
+Files are in the working folder:
+- `clip.gif`
+- `clip.mp4` (with sound)
+- `timeline.json`
+- `face.blend`

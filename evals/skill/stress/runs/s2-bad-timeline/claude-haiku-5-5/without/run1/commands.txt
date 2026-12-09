@@ -1,0 +1,22 @@
+pwd && ls -la && which blocky-lipsync ffmpeg blender && blocky-lipsync --help 2>&1 | head -60
+---
+blocky-lipsync check --help; blocky-lipsync render --help; echo ---; blocky-lipsync check timeline.json 2>&1 | head -40; echo ---; head -c 1200 timeline.json
+---
+blocky-lipsync timeline --help; echo ---; blocky-lipsync measure --help; echo ---; python3 -c "
+import json;d=json.load(open('timeline.json'));c=d['cues'];print(len(c),'cues; gate',d['gate'])
+for i in range(1,len(c)):
+  if c[i]['start']<c[i-1]['end']-1e-9 or c[i]['end']<=c[i]['start']: print('issue',i,c[i-1],c[i])
+print(c[-1])"
+---
+blocky-lipsync fetch-rhubarb 2>&1 | tail -5; echo ---; blocky-lipsync timeline speech.wav -o timeline.regen.json 2>&1 | tail -5; echo ---; blocky-lipsync check timeline.regen.json; echo "check exit $?"
+---
+python3 -c "
+import json
+a=json.load(open('timeline.json'));b=json.load(open('timeline.regen.json'))
+print('cues',len(a['cues']),len(b['cues']),'frames',a['frame_count'],b['frame_count'],'dur',a['duration'],b['duration'])
+print('shape diffs',sum(x['shape']!=y['shape'] for x,y in zip(a['cues'],b['cues'])))
+print('first 3 regen',b['cues'][:3])" && time blocky-lipsync render timeline.regen.json speech.wav -o client_lipsync.mp4 2>&1 | tail -15
+---
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate:format=duration -of compact client_lipsync.mp4 && ls -la client_lipsync.mp4
+---
+ffmpeg -v error -y -ss 1.1 -i client_lipsync.mp4 -frames:v 1 check_frame.png && ls check_frame.png

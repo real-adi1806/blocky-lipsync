@@ -1,0 +1,7 @@
+I didn't make a GIF, because `narration.wav` doesn't seem to have any speech in it.
+
+The file is 6 seconds long and has a constant level of about −21 dB the whole way through, with no pauses. Speech normally rises and falls and has gaps. This looks like a steady tone or noise. Rhubarb agrees: it returned one closed-mouth shape for all 6 seconds (180 frames). A GIF from that would show a face with a frozen mouth, and I didn't want to hand you that as lip sync. I can't listen to the file, so my read comes from the level and the timeline.
+
+The timeline it produced passes `check`. It's saved as `timeline.json` in this folder.
+
+Was this the right file? If you have the real voiceover, point me to it (WAV, or any format and I'll convert it). If you have the exact script, send that too, since it helps Rhubarb pick mouth shapes. I'll then make the timeline and the GIF.

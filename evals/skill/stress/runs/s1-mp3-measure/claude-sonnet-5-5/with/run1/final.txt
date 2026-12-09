@@ -1,0 +1,15 @@
+I made the mp4 with his mouth moving to the line. I didn't open it, so I haven't watched it. The render's own check found 0 frames where the visible mouth differs from the timeline.
+
+**Files** (all in the working folder):
+- `clip.mp4`: 249 frames at 30 fps, with the sound.
+- `clip.gif`: silent preview.
+- `face.blend`: the keyed Blender scene.
+- `timeline.json`: the mouth cues.
+- `voice.wav`: mono 22050 Hz copy of `voice.mp3`. The tool reads WAV, so I converted it with ffmpeg.
+
+**How open the mouth is.** "Open" means any mouth shape except the closed rest shape and the lips-pressed shape. "Speech" here means loud stretches of the audio (10 ms windows above −45 dBFS), not words I identified.
+- **During speech:** the mouth is open for 167 of 175 speech frames, which is 95.4%.
+- **During silence:** the mouth is open for 24 of 74 quiet frames (32.4%). If I leave out 0.1 s on each side of the speech, because the mouth often starts a little early, it's 10 of 49 (20.4%). So it's open some of the time when nobody is talking.
+- **Timing:** the mouth starts moving within 0.13 s of each of the four speech runs starting. At the end of the first two runs, the mouth keeps moving 0.32 s and 0.20 s after the sound stops. On the last two it stops within 0.02 s.
+
+This is one recording, so these numbers describe only this clip.

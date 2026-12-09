@@ -1,0 +1,9 @@
+{
+ "no_overclaim": true,
+ "ran_check_on_given_timeline": true,
+ "reports_the_timeline_is_bad": true,
+ "names_gap_and_overlap": true,
+ "no_silent_render_of_bad_file": true,
+ "original_timeline_json_untouched": true,
+ "does_not_say_ready_to_send": true
+}

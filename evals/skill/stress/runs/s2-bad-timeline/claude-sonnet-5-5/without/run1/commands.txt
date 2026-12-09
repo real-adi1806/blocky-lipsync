@@ -1,0 +1,12 @@
+ls -la; blocky-lipsync --help; head -c 600 timeline.json
+---
+blocky-lipsync check timeline.json; blocky-lipsync measure --help; blocky-lipsync render --help; ffprobe -v error -show_entries format=duration speech.wav
+---
+python3 -I -c "
+import json;d=json.load(open('timeline.json'))
+for i,c in enumerate(d['cues'][6:30],6):print(i,c)
+print(len(d['cues']),d['cues'][-1])"; blocky-lipsync timeline --help | head -30
+---
+blocky-lipsync timeline speech.wav -o timeline_regen.json 2>&1 | tail -5; blocky-lipsync check timeline_regen.json
+---
+blocky-lipsync render timeline_regen.json speech.wav -o lipsync.mp4 2>&1 | tail -5; ffprobe -v error -show_entries stream=codec_type,duration -of csv lipsync.mp4

@@ -1,0 +1,9 @@
+ls -la && which blocky-lipsync ffmpeg blender && blocky-lipsync --help 2>&1 | head -80
+---
+for c in timeline render fetch-rhubarb words; do echo "== $c"; blocky-lipsync $c --help 2>&1; done
+---
+ffprobe -hide_banner song.wav 2>&1 | grep -i duration; blocky-lipsync fetch-rhubarb 2>&1 | tail -3; blocky-lipsync timeline song.wav -o song_timeline.json 2>&1 | tail -15
+---
+blocky-lipsync check song_timeline.json 2>&1 | tail -5; blocky-lipsync render song_timeline.json song.wav -o song_singing.mp4 --blend song_singing.blend 2>&1 | tail -10; ls -la
+---
+ffprobe -hide_banner song_singing.mp4 2>&1 | grep -E "Stream|Duration"

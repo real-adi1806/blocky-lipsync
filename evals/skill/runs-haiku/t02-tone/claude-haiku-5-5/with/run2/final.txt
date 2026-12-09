@@ -1,0 +1,6 @@
+I didn't make the GIF because `narration.wav` doesn't contain speech. It looks like a steady 440 Hz tone, so there is nothing for the mouth to sync to.
+
+- **Timeline:** `timeline.json` was built and passes `check`. It has one cue, the closed/rest mouth shape (`X`), for all 6.0 seconds (180 frames at 30 fps).
+- **Audio:** the file is 16-bit mono 22050 Hz. The level holds steady at about -21 dB RMS with a peak about 3 dB above it, which is what a pure sine wave looks like. It has about 880 zero crossings per second, which matches 440 Hz.
+
+I haven't rendered a clip, because a face that never moves would not be lip sync. If the real voiceover got swapped out for this tone, send the correct `narration.wav` and I'll build the timeline and render the mp4 and GIF.

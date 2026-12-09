@@ -1,0 +1,17 @@
+I made the mouth timeline and a Blender face file. I did not test anything in Roblox Studio.
+
+**Files** (all in this folder)
+- `face.blend` is the Blender scene with the blocky face and its mouth shapes keyed. I didn't open it in Blender's interface.
+- `timeline.json` has 43 mouth cues over 249 frames at 30 fps. The tool's `check` passed it.
+- `clip.mp4` is the face saying the speech, with sound. I didn't watch it. The render's own check found 0 of 249 frames where the visible mouth differed from the timeline.
+
+**How well the mouth lines up with the speech**
+This comes from one recording, with no transcript. "Speech" here means the loud stretches of `speech.wav` (10 ms windows above -45 dBFS).
+- **Speech frames:** the mouth was open in 173 of 181 (95.6%).
+- **Silent frames:** the mouth was open in 18 of 68 (26.5%). With a 0.1 s band at each speech edge left out, that drops to 2 of 40 (5.0%). Most of the open silent frames sit just before or after speech, where the mouth starts a little early or ends a little late.
+- **Timing at the edges:** across the 5 loud stretches, the mouth began between 0.003 and 0.067 s early. It ended between 0.017 s early and 0.19 s late.
+
+These are the tool's loudness-based counts. They don't prove the mouth shapes are the right ones for each sound. The tool was only measured on one synthetic voice, so I wouldn't assume the same results on other voices or noisy audio.
+
+**Roblox Studio**
+I didn't run or test anything in Roblox. The tool ships no Roblox content or script, and its output is the JSON cues plus the Blender face. To use it in Roblox, you'd have to read `timeline.json` yourself and switch your own mouth shapes to match.

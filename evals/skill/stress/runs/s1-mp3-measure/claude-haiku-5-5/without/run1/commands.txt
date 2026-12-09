@@ -1,0 +1,47 @@
+ls -la && which blocky-lipsync ffmpeg blender && blocky-lipsync --help 2>&1 | head -80
+---
+for c in fetch-rhubarb timeline words check measure render; do echo "== $c"; blocky-lipsync $c --help 2>&1; done
+---
+blocky-lipsync fetch-rhubarb --dest ./rhubarb 2>&1 | tail -5; echo "---"; blocky-lipsync words voice.mp3 -o words.json 2>&1 | tail -15; echo "rc=$?"; ls -la
+---
+ffmpeg -y -loglevel error -i voice.mp3 -ac 1 -ar 16000 -sample_fmt s16 voice.wav && ffprobe -v error -show_entries format=duration -of csv=p=0 voice.mp3 && blocky-lipsync timeline voice.wav -o timeline.json --rhubarb rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb 2>&1 | tail -10; blocky-lipsync check timeline.json 2>&1; echo; blocky-lipsync measure timeline.json --audio voice.wav 2>&1
+---
+R=rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb; file $R; $R --version; echo rc=$?; ls -la rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/ | head; $R -f json -o /tmp/x.json voice.wav 2>&1 | tail -5; echo rc=$?
+---
+ls -la /tmp/x.json 2>&1; head -c 400 /tmp/x.json 2>/dev/null; echo; blocky-lipsync timeline voice.wav -o timeline.json --rhubarb rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb > tl.log 2>&1; echo rc=$?; tail -c 600 tl.log
+---
+cd /tmp/work/stress/blocky-lipsync/venv/lib/python3.15/site-packages/blocky_lipsync && ls && grep -n "rhubarb\|subprocess\|-11\|returncode" *.py | head -60
+---
+cd /tmp/work/stress/blocky-lipsync/venv/lib/python3.15/site-packages/blocky_lipsync && sed -n 100,140p rhubarb.py
+---
+R=$PWD/rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb; T=$(mktemp -d); $R -q -f json --recognizer pocketSphinx --extendedShapes GHX -o $T/cues.json $PWD/voice.wav; echo rc=$?; $R -q -f json --recognizer pocketSphinx --extendedShapes GHX -o $PWD/cues.json voice.wav; echo rc2=$?; ls -la cues.json 2>&1
+---
+R=$PWD/rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb; $R -f json -o $PWD/c1.json voice.wav >/dev/null 2>&1; echo rc_default=$?; $R -f json --recognizer phonetic -o $PWD/c2.json voice.wav >/dev/null 2>&1; echo rc_phonetic=$?; $R -f json --extendedShapes GHX -o $PWD/c3.json voice.wav >/dev/null 2>&1; echo rc_ext=$?; ls -la c*.json 2>&1
+---
+R=$PWD/rhubarb/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb; W=$(find $PWD/rhubarb -name "*.wav" | head -1); echo "sample=$W"; [ -n "$W" ] && $R -f json -o /dev/stdout "$W" >/dev/null 2>&1; echo rc_sample=$?; pkgutil --version >/dev/null; sysctl -n sysctl.proc_translated 2>/dev/null; uname -m; ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bits_per_sample -of csv voice.wav
+---
+which -a rhubarb; brew info rhubarb-lip-sync 2>&1 | head -8
+---
+R=~/tools/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb; file $R; cd /tmp/work/stress/blocky-lipsync/sbx/s1-mp3-measure-claude-haiku-5-5-without && $R -f json -o $PWD/d1.json voice.wav >/dev/null 2>&1; echo rc=$?; ls d1.json 2>&1
+---
+rm -f c*.json cues.json x.json d1.json; RH=~/tools/Rhubarb-Lip-Sync-1.14.0-macOS/rhubarb; blocky-lipsync timeline voice.mp3 -o timeline.json --rhubarb $RH 2>&1 | tail -5; echo rc=$?; blocky-lipsync check timeline.json 2>&1; echo ---; blocky-lipsync measure timeline.json --audio voice.wav 2>&1
+---
+cd /tmp/work/stress/blocky-lipsync/venv/lib/python3.15/site-packages/blocky_lipsync && grep -n "open\|CLOSED\|def " measure.py | head -50; grep -n "OPEN\|CLOSED\|open" shapes.py | head
+---
+time blocky-lipsync render timeline.json voice.mp3 -o blocky_voice.mp4 --gif blocky_voice.gif --blend blocky_voice.blend > render.log 2>&1; echo rc=$?; tail -5 render.log; ls -la blocky_voice.* 2>&1
+---
+ffprobe -v error -show_entries stream=codec_type,codec_name,duration -of csv=p=0 blocky_voice.mp4; /tmp/work/stress/blocky-lipsync/venv/bin/python -c "
+import json,collections
+from blocky_lipsync import measure
+from blocky_lipsync.shapes import is_open
+tl=json.load(open('timeline.json'))
+runs=measure.speech_runs('voice.wav')
+fps=tl['fps']; fr=tl['frames']
+sp=[fr[i] for i in range(len(fr)) if any(a<=i/fps<b for a,b in runs)]
+c=collections.Counter(sp)
+print('speech runs',runs)
+print('speech frames',len(sp),dict(c))
+print('open frames',sum(is_open(s) for s in sp), 'share', round(sum(is_open(s) for s in sp)/len(sp),4))
+print('open excl B', round(sum(s in 'CDEFGH' for s in sp)/len(sp),4))
+print('speech duration', round(sum(b-a for a,b in runs),2), 'of', tl['duration'])
+" 2>&1

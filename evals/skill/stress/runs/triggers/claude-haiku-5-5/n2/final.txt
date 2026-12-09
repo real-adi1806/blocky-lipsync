@@ -1,0 +1,23 @@
+For a realistic face with accurate lip sync from speech audio, I'd use **MetaHuman + NVIDIA Audio2Face**, with Unreal Sequencer for the final render.
+
+**Recommended pipeline**
+
+1. **Character:** Get a MetaHuman (free through Fab/Quixel Bridge) or make one in MetaHuman Creator. It has a full face rig, so it's the most realistic option without custom modeling. Pick a preset that resembles the podcaster only if you have their consent.
+
+2. **Audio:** Use the cleanest source audio you have. Remove music and background noise first, since lip sync models react to noise and overlapping voices.
+
+3. **Lip sync:** Run the audio through **NVIDIA Audio2Face**. It takes speech and produces facial animation (blendshape curves and jaw/lip motion) that is much more natural than phoneme-based methods. It's free and works with Unreal through a Live Link plugin or by exporting animation.
+
+4. **Retarget to MetaHuman:** Map Audio2Face's blendshapes to the MetaHuman face controls. MetaHuman uses ARKit-style blendshape names, so the mapping is usually straightforward. Check the current MetaHuman docs for the exact workflow in your engine version.
+
+5. **Assemble in Sequencer:** Import the podcast clip as an audio track in a Level Sequence, sync the face animation to it, and add head motion or camera work if needed.
+
+6. **Render:** Use Movie Render Queue for the final output, with the audio track included.
+
+**Things to know before you start**
+
+- **Platform:** You're on macOS. MetaHuman and Audio2Face both need Windows or Linux, and Audio2Face needs an NVIDIA RTX GPU. You'd need a Windows PC with an NVIDIA card or a cloud Windows GPU machine. Verify this against current requirements, since my information may be out of date.
+- **Cheaper fallback:** Rhubarb Lip Sync gives you mouth shapes from audio, but they look blocky and are less realistic. The `blocky-lipsync` skill in this environment is built for stylized characters and isn't suited to realistic faces.
+- **Consent:** A podcast clip contains a real person's voice and likeness. If you're recreating someone who hasn't agreed to it, don't publish it, and label synthetic content if you do share it.
+
+If you tell me your Unreal version and whether you have an NVIDIA machine, I can give you more specific steps.
